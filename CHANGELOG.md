@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.7.6 – 2026-12-28
+- Wykrzyknik w mottcie żółty.
+
 ## 0.7.5 – 2026-12-28
 - Motto: „ruch” białe (wybór Anity), wykrzyknik koralowy.
 
