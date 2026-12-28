@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.9.4 – 2026-12-28
+- Ikona apki: dodana delikatna biała ramka (wariant A).
+
 ## 0.9.2 – 2026-12-28
 - Nowa ikonka aplikacji: litera Z z listkiem i rumiankiem (wybor Anity).
 
