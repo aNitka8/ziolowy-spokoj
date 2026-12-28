@@ -132,3 +132,5 @@ h4{margin:1rem 0 .3rem;color:var(--tur2)}
 .logo .h4{font-family:"Segoe Script","Caveat",cursive;font-size:1rem;font-weight:700;letter-spacing:0;color:#ffc9a3}
 .logo .a2{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#a6eec0;color:#a6eec0;filter:none}
 .logo .h4{color:#d6efeb}
+.logo .a2{-webkit-text-fill-color:#d4f56b;color:#d4f56b}
+.logo .h4{color:#fff}
