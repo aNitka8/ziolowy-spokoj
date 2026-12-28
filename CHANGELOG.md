@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.12.12 – 2026-12-28
+- Nagłówek: „ziołowe sposoby” w pośredniej zieleni (#a8e063).
+
 ## 0.12.11 – 2026-12-28
 - Nagłówek: „ziołowe sposoby” na zielono.
 
