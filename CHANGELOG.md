@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.12.5 – 2026-12-28
+- Napis pod mottem w jaśniejszym turkusie (#3aa0ad).
+
 ## 0.12.4 – 2026-12-28
 - Napis „Zioła, mieszanki, dobre nawyki” w czcionce Lora (kursywa).
 
