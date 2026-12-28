@@ -1,7 +1,7 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.11.0';
+  Z.ver = '0.12.0';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);
@@ -27,6 +27,7 @@
     parzenie: lu('<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 2v2m4-2v2m2 4a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1M6 2v2"/>'),
     ciekawostki: lu('<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4m2-2h-4"/><circle cx="4" cy="20" r="2"/></g>'),
     pomoc: lu('<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m21 21l-4.34-4.34"/><circle cx="11" cy="11" r="8"/></g>'),
+    sposoby: lu('<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m14.45 13.39l5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837a.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95M2 15l6 6"/><path d="m7 20l1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91"/></g>'),
     etykiety: lu('<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></g>'),
     maka: lu('<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2 22L16 8M3.47 12.53L5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94m4-4L9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94m4-4L13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4"/><path d="M11.47 17.47L13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0m4-4L17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0m4-4L21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0"/></g>')
   };
@@ -94,7 +95,7 @@
       ${alertBanner()}
       <a class="today" href="#/kalendarz"><b><i class="mini">${IC.kalendarz}</i> ${mo.m}</b><span>${esc(mo.robimy.split('. ')[0])}.</span></a>
       <div class="today alt"><b><i class="mini ${/wod/i.test(dayTip[0]) ? "" : "om"}">${/wod/i.test(dayTip[0]) ? LU.kropla : LU.pomysl}</i> ${esc(dayTip[0])}</b><span>${esc(dayTip[1])}</span></div>
-      <div class="grid g3">${parts.map(p => `<a class="tile" href="${p[0]}"><span class="ti">${IC[p[1]] || LUF[p[1]]}</span><b>${p[2]}</b><small>${p[3]}</small></a>`).join('')}</div>
+      <div class="grid g3">${parts.map(p => `<a class="tile" href="${p[0]}"><span class="ti">${IC[p[1]] || LUF[p[1]]}</span><b>${p[2]}</b><small>${p[3]}</small></a>`).join('')}<a class="tile wide" href="#/sposoby"><span class="ti">${LUF.sposoby}</span><span class="wt"><b>Domowe sposoby</b><small>Zioła, sól, ciepło i kuchnia: sprawdzone sposoby na dolegliwości, krok po kroku</small></span></a></div>
       ${installCard()}${noteBox()}`;
   }
 
@@ -249,6 +250,36 @@
   }
 
 
+  function vSposoby() {
+    const cats = Z.sposobyCats;
+    return `<p><a class="btn ghost" href="#/">‹ Start</a></p><h2>Domowe sposoby</h2>
+      <p class="muted">Łagodne, tradycyjne sposoby: zioła, sól, ciepło i kuchnia. Wybierz dolegliwość albo wpisz słowo.</p>
+      <input id="sq" class="inp" type="search" placeholder="np. gardło, stopy, sen" autocomplete="off" aria-label="Szukaj sposobu">
+      <div class="chips" id="schips"><button type="button" class="on" data-c="">Wszystkie</button>${cats.map(c => `<button type="button" data-c="${c[0]}">${c[1]}</button>`).join('')}</div>
+      <div id="slist"></div>
+      <div class="soft">To wiedza ogólna i tradycyjna. Nie zastępuje porady lekarza ani leczenia chorób. Przy lekach, w ciąży, przy chorobach przewlekłych i u dzieci zapytaj lekarza lub farmaceutę.</div>`;
+  }
+  function bindSposoby() {
+    const q = document.getElementById('sq'), list = document.getElementById('slist'); let cat = '';
+    const norm = s => String(s).toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    function draw() {
+      const w = norm(q.value).split(/\s+/).filter(x => x.length > 2).map(x => x.length > 5 ? x.slice(0, -2) : x);
+      let out = '';
+      Z.sposobyCats.filter(c => !cat || c[0] === cat).forEach(c => {
+        const its = Z.sposoby.filter(x => x[1] === c[0] && w.every(k => norm(x[2] + ' ' + x[3] + ' ' + x[4].join(' ') + ' ' + c[1]).includes(k)));
+        if (!its.length) return;
+        out += `<h3>${esc(c[1])}</h3>` + its.map(x => `<details class="card" id="d-${x[0]}"><summary><span class="hn">${esc(x[2])}</span></summary>
+          <p><b>Na co:</b> ${esc(x[3])}</p><p><b>Jak zrobić:</b></p><ol class="steps">${x[4].map(t => `<li>${esc(t)}</li>`).join('')}</ol>
+          <div class="soft"><b>Uważaj:</b> ${esc(x[5])}</div></details>`).join('') + `<div class="soft"><b>Kiedy do lekarza:</b> ${esc(c[2])}</div>`;
+      });
+      list.innerHTML = out || '<p class="muted">Nic nie znalazłam. Spróbuj innego słowa.</p>';
+    }
+    q.addEventListener('input', draw);
+    document.querySelectorAll('#schips button').forEach(b => b.addEventListener('click', () => {
+      cat = b.dataset.c; document.querySelectorAll('#schips button').forEach(x => x.classList.toggle('on', x === b)); draw();
+    }));
+    draw();
+  }
   function vParzenie() {
     return `<p><a class="btn ghost" href="#/porady">‹ Porady</a></p><h2>Zioła i parzenie</h2>${cards([...Z.tips, ...Z.tips2])}${noteBox()}`;
   }
@@ -427,7 +458,7 @@
       <h3>❓ Pytania</h3>${cards(Z.cupFaq)}${noteBox()}`;
   }
 
-  const routes = { '': [vStart, null, 'home'], ziola: [vHerbs, bindHerbs, 'ziola'], mieszanki: [vMixes, bindMixes, 'mieszanki'], uwaga: [vWarn, bindWarn, 'uwaga'], menopauza: [vMeno, null, 'menopauza'], ruch: [vMove, bindMove, 'ruch'], pomoc: [Z.pomoc.view, Z.pomoc.bind, 'home'], parzenie: [vParzenie, null, 'home'], ciekawostki: [vCiekawostki, null, 'home'], porady: [vTips, () => ZALD.symptomBox(document.getElementById('ald-sym')), 'home'], ulubione: [vFav, null, 'home'], apteczka: [vPantry, bindPantry, 'home'], przypomnienia: [vRem, bindRem, 'home'], kalendarz: [vCal, null, 'home'], sanepid: [vGis, null, 'home'], akupresura: [vAcu, null, 'home'], banki: [vCup, null, 'home'], 'banki-nie': [vCup, null, 'home'] };
+  const routes = { '': [vStart, null, 'home'], ziola: [vHerbs, bindHerbs, 'ziola'], mieszanki: [vMixes, bindMixes, 'mieszanki'], uwaga: [vWarn, bindWarn, 'uwaga'], menopauza: [vMeno, null, 'menopauza'], ruch: [vMove, bindMove, 'ruch'], sposoby: [vSposoby, bindSposoby, 'home'], pomoc: [Z.pomoc.view, Z.pomoc.bind, 'home'], parzenie: [vParzenie, null, 'home'], ciekawostki: [vCiekawostki, null, 'home'], porady: [vTips, () => ZALD.symptomBox(document.getElementById('ald-sym')), 'home'], ulubione: [vFav, null, 'home'], apteczka: [vPantry, bindPantry, 'home'], przypomnienia: [vRem, bindRem, 'home'], kalendarz: [vCal, null, 'home'], sanepid: [vGis, null, 'home'], akupresura: [vAcu, null, 'home'], banki: [vCup, null, 'home'], 'banki-nie': [vCup, null, 'home'] };
   const backTips = '<a class="btn ghost block lnk" href="#/porady">‹ Porady</a>';
   Object.keys(ZALD.routes).forEach(k => { routes[k] = [() => '<div id="ald"></div>' + (['labels', 'signs', 'plu', 'eggs', 'health', 'flour'].includes(k) ? '' : backTips), () => ZALD.routes[k](location.hash.replace(/^#\/?/, '').split('/')), 'home']; });
   function render() {
@@ -440,6 +471,8 @@
       fq = ''; fg = ''; fillHerbs();
       const el = document.getElementById('h-' + parts[1]);
       if (el) { el.open = true; el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -70); }
+    } else if (parts[0] === 'sposoby' && parts[1]) {
+      const el = document.getElementById('d-' + parts[1]); if (el) { el.open = true; el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -70); }
     } else window.scrollTo(0, 0);
   }
   document.querySelectorAll('#tabs a').forEach(a => { const k = a.dataset.t === 'home' ? 'home' : a.dataset.t; a.querySelector('span').innerHTML = IC[k]; });

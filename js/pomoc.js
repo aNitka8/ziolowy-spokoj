@@ -25,6 +25,7 @@
   function build() {
     if (items) return items;
     items = [];
+    Z.sposoby.forEach(d => items.push({ t: 'd', n: d[2], d: d[3], href: '#/sposoby/' + d[0], txt: plain(d[2] + ' ' + d[3] + ' ' + d[4].join(' ')) }));
     Z.herbs.forEach(h => items.push({ t: 'h', n: h.n, d: h.na, href: '#/ziola/' + h.id, txt: plain(h.n + ' ' + h.lat + ' ' + h.na) }));
     Z.mixes.forEach(m => items.push({ t: 'm', n: m.n, d: m.for, href: '#/mieszanki', txt: plain(m.n + ' ' + m.for) }));
     Z.acu.forEach(p => items.push({ t: 'a', n: p.id + ' – ' + p.pl, d: (p.use || '').split('. ')[0], href: '#/akupresura/' + p.id, txt: plain(p.n + ' ' + p.pl + ' ' + (p.use || '')) }));
@@ -41,13 +42,13 @@
     scored.sort((a, b) => b.s - a.s);
     return scored.map(x => x.it);
   }
-  const TITLE = { h: 'Zioła', m: 'Mieszanki', s: 'Zestawy akupresury', a: 'Punkty akupresury' };
-  const MAX = { h: 8, m: 6, s: 4, a: 6 };
+  const TITLE = { d: 'Domowe sposoby', h: 'Zioła', m: 'Mieszanki', s: 'Zestawy akupresury', a: 'Punkty akupresury' };
+  const MAX = { d: 6, h: 8, m: 6, s: 4, a: 6 };
   function draw(q, out) {
     const res = search(q);
     if (!res) { out.innerHTML = ''; return; }
     if (!res.length) { out.innerHTML = '<p class="muted">Nic nie znalazłam. Spróbuj innego słowa, np. „sen”, „głowa”, „trawienie”. Jeśli coś Cię niepokoi, idź do lekarza.</p>'; return; }
-    out.innerHTML = ['h', 'm', 's', 'a'].map(t => {
+    out.innerHTML = ['d', 'h', 'm', 's', 'a'].map(t => {
       const l = res.filter(x => x.t === t).slice(0, MAX[t]);
       return l.length ? `<h3>${TITLE[t]}</h3>${l.map(x => `<a class="found" href="${x.href}"><b>${esc(x.n)}</b><span>${esc(x.d)}</span></a>`).join('')}` : '';
     }).join('') + '<p class="muted small">To ogólne informacje, nie porada lekarska. Przy lekach i chorobach zapytaj lekarza lub farmaceutę.</p>';

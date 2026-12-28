@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.12.0 – 2026-12-28
+- Nowy długi kafelek „Domowe sposoby” na dole startu: 43 sposoby (zioła, sól, ciepło, kuchnia) według dolegliwości, z krokami, delikatnymi ostrzeżeniami i „kiedy do lekarza”. Podpięte do wyszukiwarki „Na co mi to pomoże?”.
+
 ## 0.11.0 – 2026-12-28
 - Nowy kafelek „Na co mi to pomoże?”: wpisujesz dolegliwość, apka pokazuje zioła, mieszanki i punkty akupresury.
 
