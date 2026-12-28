@@ -1,4 +1,9 @@
 # Historia zmian
+## 0.5.6 – 2026-12-28
+- Nagłówek: Niezłe Ziółko (Ziółko na zielono) + Home PROJEKT · ziołowe sposoby; nad kafelkami motto; na końcu każdej strony „stworzone przez: aNitka ;)”.
+- Nowa ikonka kalendarza.
+- Karta dnia na starcie (z Eko Efki): dzień tygodnia, święta, imieniny, przysłowie (js/days.js, js/dzis.js).
+
 ## 0.5.1 – 2026-12-28
 - Nazwa apki (karta przeglądarki, ikona na telefonie): Niezłe Ziółko. Nagłówek w apce zostaje Ziołowy Spokój z mottem.
 

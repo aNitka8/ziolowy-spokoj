@@ -1,7 +1,7 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.5.1';
+  Z.ver = '0.5.6';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);
@@ -18,7 +18,7 @@
     ulubione: svg('<path d="M24 41S6 30 6 17.5a9 9 0 0 1 18-2 9 9 0 0 1 18 2C42 30 24 41 24 41z"/>', '<circle cx="24" cy="21" r="2.6" fill="#f2b705" stroke="none"/>'),
     apteczka: svg('<path d="M16 8h16M14 13h20v26a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3z"/><path d="M14 20h20"/>', '<path d="M24 36c-5-1-7-5-6-9 5 0 7 4 6 9z" fill="#f2b705" stroke="none"/>'),
     przypomnienia: svg('<path d="M24 6a11 11 0 0 0-11 11v8l-4 6h30l-4-6v-8A11 11 0 0 0 24 6z"/><path d="M20 37a4 4 0 0 0 8 0"/>', '<circle cx="35" cy="11" r="3.5" fill="#f2b705" stroke="none"/>'),
-    kalendarz: svg('<rect x="7" y="11" width="34" height="30" rx="4"/><path d="M7 20h34M16 7v8M32 7v8"/>', '<circle cx="24" cy="30" r="3.5" fill="#f2b705" stroke="none"/>'),
+    kalendarz: svg('<rect x="6" y="10" width="36" height="32" rx="6"/><path d="M6 20h36"/><path d="M16 5v9M32 5v9"/><path d="M24 38V27"/><path d="M24 33c-5 0-8-3-8-7 5 0 8 3 8 7z"/><path d="M24 29c4 0 7-3 7-7-4 0-7 3-7 7z"/>', '<path d="M6 16a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v4H6z" fill="#1c6f7a" stroke="none"/><circle cx="16" cy="9" r="2.6" fill="#f2b705" stroke="none"/><circle cx="32" cy="9" r="2.6" fill="#f2b705" stroke="none"/><circle cx="36" cy="35" r="2.8" fill="#f2b705" stroke="none"/>'),
     akupresura: svg('<circle cx="24" cy="24" r="6"/><circle cx="24" cy="24" r="12" opacity=".6"/><circle cx="24" cy="24" r="18" opacity=".35"/>', '<circle cx="24" cy="24" r="3.2" fill="#f2b705" stroke="none"/>'),
     banki: svg('<path d="M9 30c0-11 6-19 15-19s15 8 15 19z"/><path d="M6 30h36M9 36h30"/>', '<circle cx="24" cy="21" r="3.6" fill="#f2b705" stroke="none"/>'),
     porady: svg('<path d="M24 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z"/><path d="M19 39h10M21 44h6"/>', '<path d="M24 14v8M20 18h8" stroke="#f2b705"/>')
@@ -64,8 +64,9 @@
     ];
     const mo = Z.calendar[new Date().getMonth()];
     const dayTip = [...Z.tips, ...Z.tips2, ...Z.trivia][Math.floor(Date.now() / 864e5) % (Z.tips.length + Z.tips2.length + Z.trivia.length)];
-    return `<section class="hero"><h1>Ziołowy Spokój</h1><p>Zioła, mieszanki, ostrzeżenia, menopauza i ruch po 50. – w jednym miejscu.</p></section>
-      <a class="today" href="#/kalendarz"><b>📅 ${mo.m}</b><span>${esc(mo.robimy.split('. ')[0])}.</span></a>
+    return `<section class="hero"><div class="hsub">Ziołowy Spokój</div><h1 class="motto">W zdrowym ciele zdrowy duch</h1><p>Zioła, mieszanki, ostrzeżenia, menopauza i ruch po 50. – w jednym miejscu.</p></section>
+      ${dzisCard()}
+      <a class="today" href="#/kalendarz"><b><i class="mini">${IC.kalendarz}</i> ${mo.m}</b><span>${esc(mo.robimy.split('. ')[0])}.</span></a>
       <div class="today alt"><b>💡 ${esc(dayTip[0])}</b><span>${esc(dayTip[1])}</span></div>
       <div class="grid">${parts.map(p => `<a class="tile" href="${p[0]}"><span class="ti">${IC[p[1]]}</span><b>${p[2]}</b><small>${p[3]}</small></a>`).join('')}</div>
       <h3>Dla mnie</h3><div class="grid">${mine.map(p => `<a class="tile" href="${p[0]}"><span class="ti">${IC[p[1]]}</span><b>${p[2]}</b><small>${p[3]}</small></a>`).join('')}</div>
@@ -291,7 +292,7 @@
   /* KALENDARZ ZIÓŁ */
   function vCal() {
     const now = new Date().getMonth();
-    return `<h2>📅 Kalendarz ziół</h2><p class="muted">Co i kiedy zbierać oraz robić w ciągu roku. Zbieraj tylko to, co dobrze znasz, z dala od dróg i pól opryskiwanych.</p>
+    return `<h2><i class="mini">${IC.kalendarz}</i> Kalendarz ziół</h2><p class="muted">Co i kiedy zbierać oraz robić w ciągu roku. Zbieraj tylko to, co dobrze znasz, z dala od dróg i pól opryskiwanych.</p>
       ${Z.calendar.map((c, i) => `<details class="card"${i === now ? ' open' : ''}><summary><span class="hn">${i === now ? '👉 ' : ''}${c.m}</span></summary>
         <p>${esc(c.robimy)}</p>
         ${c.zbiory.length ? `<p class="links"><b>Zbiory:</b> ${c.zbiory.map(id => herb(id) ? `<a href="#/ziola/${id}">${esc(herb(id).n.split(' (')[0])}</a>` : '').join(', ')}</p>` : ''}
@@ -299,6 +300,16 @@
         <div class="warn">⚠️ ${esc(c.uwaga)}</div></details>`).join('')}${noteBox()}`;
   }
 
+
+  /* KALENDARZ DNIA: dzień tygodnia, święta, imieniny, przysłowie */
+  function dzisCard() {
+    const t = Z.dzis(new Date());
+    const dt = t.date.toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' });
+    return `<div class="dzis"><div class="dzis-d"><i class="mini">${IC.kalendarz}</i> <b>${esc(dt.charAt(0).toUpperCase() + dt.slice(1))}</b></div>
+      ${t.names.length ? `<p>🎉 <b>Dziś:</b> ${t.names.slice(0, 3).map(esc).join(' · ')}</p>` : ''}
+      ${t.saints ? `<p>🎂 <b>Imieniny:</b> ${esc(t.saints)}</p>` : ''}
+      <p class="dzis-p">„${esc(t.proverb)}”</p></div>`;
+  }
 
   /* AKUPRESURA */
   const acuById = id => Z.acu.find(p => p.id === id);
@@ -349,7 +360,7 @@
   function render() {
     const parts = location.hash.replace(/^#\/?/, '').split('/');
     const r = routes[parts[0]] || routes[''];
-    $app.innerHTML = r[0]();
+    $app.innerHTML = r[0]() + '<p class="sign">stworzone przez: aNitka ;)</p>';
     if (r[1]) r[1]();
     document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === r[2]));
     if (parts[0] === 'akupresura' && parts[1]) { const el = document.getElementById('a-' + parts[1]); if (el) { el.open = true; el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -70); } } else if (parts[0] === 'ziola' && parts[1]) {

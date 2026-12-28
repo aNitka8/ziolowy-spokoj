@@ -98,3 +98,16 @@ details[open] summary::after{content:"▴"}
 .tag{font-size:.78rem;background:#eaf4f5;border-radius:999px;padding:.1rem .55rem;margin-left:.3rem;color:var(--tur2);white-space:nowrap}
 h4{margin:1rem 0 .3rem;color:var(--tur2)}
 .grid .tile:last-child:nth-child(odd){grid-column:1/-1}
+
+.hero .hsub{font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.15rem}
+.hero h1.motto{font-family:"Segoe Script","Caveat",cursive;font-weight:400;font-size:1.6rem;line-height:1.2}
+
+.logo .h1{font-family:"Segoe Script","Caveat",cursive;font-size:1rem;color:var(--gold);letter-spacing:0;font-weight:700}
+.logo .h2{font-weight:800;letter-spacing:.14em;color:#fff}
+.sign{font-family:"Segoe Script","Caveat",cursive;font-size:1.3rem;font-weight:700;text-align:center;color:#5d6b66;margin:10px 0 18px}
+.logo .a2{color:#7dec9f}
+.logo .h4{font-weight:600;letter-spacing:.04em;color:#bff0cf}
+
+.mini{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.2em;font-style:normal}.mini svg{width:100%;height:100%}
+
+.dzis{background:#fff;border:1px solid #cfe3e1;border-left:5px solid #f2b705;border-radius:14px;padding:.7rem .9rem;margin-bottom:.8rem}.dzis p{margin:.25rem 0;font-size:.92rem}.dzis-d{font-size:1.05rem;color:#1c6f7a}.dzis-p{font-family:"Segoe Script","Caveat",cursive;font-size:1.05rem!important;color:#0b4f58}
