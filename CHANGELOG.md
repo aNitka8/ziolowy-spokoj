@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.9.6 – 2026-12-28
+- Ikona: litera Z jak w oryginale, zmieniony tylko kolor listka.
+
 ## 0.9.5 – 2026-12-28
 - Ikona: Z i listek w nowych odcieniach zieleni (wariant 2).
 
