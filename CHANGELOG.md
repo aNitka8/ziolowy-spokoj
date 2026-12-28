@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.12.1 – 2026-12-28
+- Kafelek „Domowe sposoby”: napis wyśrodkowany, kolor oliwkowa zieleń.
+
 ## 0.12.0 – 2026-12-28
 - Nowy długi kafelek „Domowe sposoby” na dole startu: 43 sposoby (zioła, sól, ciepło, kuchnia) według dolegliwości, z krokami, delikatnymi ostrzeżeniami i „kiedy do lekarza”. Podpięte do wyszukiwarki „Na co mi to pomoże?”.
 

@@ -194,3 +194,7 @@ h4{margin:1rem 0 .3rem;color:var(--tur2)}
 .tile.wide .ti{flex:none;margin:0}.tile.wide .wt{display:flex;flex-direction:column}.tile.wide .wt b{font-size:1.1rem}
 .soft{background:#fff7dc;border:1.5px solid #f0dc9a;border-radius:12px;padding:.5rem .75rem;font-size:.84rem;color:#5a4a12;margin:.5rem 0;line-height:1.4}
 .steps{margin:.3rem 0 .4rem;padding-left:1.3rem}.steps li{margin:.25rem 0}
+/* v0.12.1: napis Domowe sposoby wyśrodkowany, zielony */
+.grid.g3 .tile.wide{position:relative;justify-content:center;text-align:center;padding:.8rem 4.3rem}
+.tile.wide .ti{position:absolute;left:.9rem;top:50%;transform:translateY(-50%)}
+.tile.wide .wt{align-items:center;text-align:center}.tile.wide .wt b{color:#5f7d2e}
