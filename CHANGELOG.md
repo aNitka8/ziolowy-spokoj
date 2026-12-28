@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.8.3 – 2026-12-28
+- Kwiatek przy imieninach: białe płatki, żółty środek.
+
 ## 0.8.2 – 2026-12-28
 - Kwiatek przy imieninach: żółte płatki, różowy środek.
 
