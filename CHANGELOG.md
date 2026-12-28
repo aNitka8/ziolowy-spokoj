@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.12.4 – 2026-12-28
+- Napis „Zioła, mieszanki, dobre nawyki” w czcionce Lora (kursywa).
+
 ## 0.12.3 – 2026-12-28
 - Ikona „Domowe sposoby”: obrys serca jak w oryginale, w środku wypełnione zielonym.
 
