@@ -1,0 +1,9 @@
+const CACHE = 'zs-0.1.0';
+const FILES = ['./', 'index.html', 'css/style.css', 'js/herbs.js', 'js/content.js', 'js/app.js', 'manifest.webmanifest', 'icons/ziolowy-spokoj.svg', 'icons/ziolowy-spokoj-192.png', 'icons/ziolowy-spokoj-512.png'];
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('zs-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
+self.addEventListener('fetch', e => {
+  const u = new URL(e.request.url);
+  if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return r; }).catch(() => caches.match(e.request)));
+});
