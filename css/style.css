@@ -204,3 +204,5 @@ h4{margin:1rem 0 .3rem;color:var(--tur2)}
 .hero p{font-family:"LoraLocal","Lora",Georgia,serif;font-style:italic;font-size:1.05rem}
 /* v0.12.5: napis pod mottem w jasnym turkusie */
 .hero p{color:#3aa0ad}
+/* v0.12.6: Stworzone dla Beatki */
+.hero p .beat{font-family:"Segoe Script","Caveat",cursive;font-style:normal;font-size:1.05rem;color:#ffc933;margin-left:.5rem;white-space:nowrap}

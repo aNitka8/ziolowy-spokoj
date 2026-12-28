@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.12.6 – 2026-12-28
+- Przy mottcie żółty napis „Stworzone dla Beatki” (pismo odręczne).
+
 ## 0.12.5 – 2026-12-28
 - Napis pod mottem w jaśniejszym turkusie (#3aa0ad).
 
