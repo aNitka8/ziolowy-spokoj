@@ -1,7 +1,7 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.6.7';
+  Z.ver = '0.6.8';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);

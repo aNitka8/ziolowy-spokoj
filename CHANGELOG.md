@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.6.8 – 2026-12-28
+- Nagłówek: „Ziółko” w jednym kolorze (świeża mięta), „ziołowe sposoby” pismem jak „Home”, w bardzo jasnym miętowym odcieniu.
+
 ## 0.6.7 – 2026-12-28
 - Nagłówek: „Ziółko” z miętowo-limonkowym przejściem kolorów, „ziołowe sposoby” pismem odręcznym jak „Home”, w kolorze brzoskwiniowym.
 
