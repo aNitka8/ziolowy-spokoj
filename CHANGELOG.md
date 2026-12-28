@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.12.10 – 2026-12-28
+- Apka udostępniona: GitHub Pages, link w LINK.txt (repozytorium publiczne, bez haseł i kluczy).
+
 ## 0.12.9 – 2026-12-28
 - Napis „Zioła, mieszanki, dobre nawyki” w kolorze białym.
 
