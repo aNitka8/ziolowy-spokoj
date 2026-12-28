@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.8.2 – 2026-12-28
+- Kwiatek przy imieninach: żółte płatki, różowy środek.
+
 ## 0.8.1 – 2026-12-28
 - Naprawa: kwiatek przy imieninach ma różowe płatki (wcześniej wypełnienie się nie pokazywało).
 
