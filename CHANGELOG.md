@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.12.7 – 2026-12-28
+- „Stworzone dla Beatki” po prawej stronie napisu „Zioła, mieszanki, dobre nawyki”, w jednej linii (litery dopasowują się do szerokości ekranu).
+
 ## 0.12.6 – 2026-12-28
 - Przy mottcie żółty napis „Stworzone dla Beatki” (pismo odręczne).
 
