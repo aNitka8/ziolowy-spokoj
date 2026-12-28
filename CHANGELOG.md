@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.7.2 – 2026-12-28
+- Motto: „ruch!” złotym kolorem z wykrzyknikiem.
+
 ## 0.7.1 – 2026-12-28
 - Pole z mottem: turkus + limonkowy napis (wybór Anity, wersja 1).
 
