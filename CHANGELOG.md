@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.9.5 – 2026-12-28
+- Ikona: Z i listek w nowych odcieniach zieleni (wariant 2).
+
 ## 0.9.4 – 2026-12-28
 - Ikona apki: dodana delikatna biała ramka (wariant A).
 
