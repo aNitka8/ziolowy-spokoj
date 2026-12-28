@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.9.2 – 2026-12-28
+- Nowa ikonka aplikacji: litera Z z listkiem i rumiankiem (wybor Anity).
+
 ## 0.9.1 – 2026-12-28
 - Ostrzeżenia sanepidu: pokazujemy wszystkie (nie tylko o ziołach), jak w Aldonie.
 
