@@ -128,3 +128,5 @@ h4{margin:1rem 0 .3rem;color:var(--tur2)}
 .grid.g3 .tile b{font-size:.82rem;line-height:1.15;overflow-wrap:anywhere}
 .grid.g3 .tile small{font-size:.66rem;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .grid.g3 .tile:last-child:nth-child(odd){grid-column:auto}
+.logo .a2{background:linear-gradient(100deg,#c9f27a 0%,#7be3a0 45%,#4fd1c5 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.18))}
+.logo .h4{font-family:"Segoe Script","Caveat",cursive;font-size:1rem;font-weight:700;letter-spacing:0;color:#ffc9a3}

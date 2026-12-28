@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.6.7 – 2026-12-28
+- Nagłówek: „Ziółko” z miętowo-limonkowym przejściem kolorów, „ziołowe sposoby” pismem odręcznym jak „Home”, w kolorze brzoskwiniowym.
+
 ## 0.6.6 – 2026-12-28
 - Kafelki na starcie zawsze po 3 w rzędzie (także na telefonie), mniejsze i wyśrodkowane: 4 równe rzędy.
 
