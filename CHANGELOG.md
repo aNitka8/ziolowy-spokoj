@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.12.14 – 2026-12-28
+- „Stworzone dla Beatki” większe, pod białym napisem, po prawej (wariant C).
+
 ## 0.12.13 – 2026-12-28
 - „Stworzone dla Beatki” większe, nadal obok napisu „Zioła, mieszanki, dobre nawyki”.
 
