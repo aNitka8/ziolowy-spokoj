@@ -1,7 +1,7 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.6.0';
+  Z.ver = '0.6.1';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);
@@ -75,17 +75,24 @@
 
   /* INSTALACJA NA TELEFONIE */
   let instEv = null;
-  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instEv = e; const b = document.getElementById('instbtn'); if (b) b.hidden = false; });
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instEv = e; });
   window.addEventListener('appinstalled', () => { instEv = null; document.querySelectorAll('.inst').forEach(x => x.remove()); });
   function installCard() {
     if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) return '';
-    return `<details class="inst card flat"><summary><b>📲 Zainstaluj na telefonie</b></summary>
-      <p><button class="btn" id="instbtn"${instEv ? '' : ' hidden'}>📥 Zainstaluj teraz</button></p>
-      <p><b>Android (Chrome):</b> kliknij trzy kropki w rogu → „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”.</p>
-      <p><b>iPhone (Safari):</b> kliknij ikonę udostępniania (kwadrat ze strzałką) → „Do ekranu początkowego”.</p>
-      <p class="muted">Po instalacji apka ma własną ikonę i działa także bez internetu.</p></details>`;
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const st = ios
+      ? ['Otwórz apkę w <b>Safari</b>', 'Kliknij <b>Udostępnij</b> (kwadrat ze strzałką w górę)', 'Wybierz <b>„Do ekranu początkowego”</b>']
+      : ['Kliknij przycisk poniżej', 'Gdyby się nie pojawił: menu przeglądarki <b>⋮</b>', 'Wybierz <b>„Dodaj do ekranu głównego”</b>'];
+    return `<div class="inst2"><div class="inst2h"><span class="inst2i"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="4" width="22" height="40" rx="5"/><path d="M21 8h6"/><path d="M24 17v13M18 25l6 6 6-6" stroke="#f2b705"/></svg></span>
+      <div><b>Dodaj Niezłe Ziółko na ekran telefonu</b><small>Jak zwykła apka: własna ikonka, bez wpisywania adresu, działa też bez internetu</small></div></div>
+      <ol class="inst2s">${st.map(x => `<li>${x}</li>`).join('')}</ol>
+      <button class="btn" id="instbtn">🌿 Dodaj na ekran główny</button></div>`;
   }
-  document.addEventListener('click', e => { if (e.target && e.target.id === 'instbtn' && instEv) { instEv.prompt(); instEv.userChoice.finally(() => { instEv = null; e.target.hidden = true; }); } });
+  document.addEventListener('click', e => {
+    if (!e.target || e.target.id !== 'instbtn') return;
+    if (instEv) { instEv.prompt(); instEv.userChoice.finally(() => { instEv = null; }); }
+    else alert('Otwórz menu przeglądarki (⋮) i wybierz „Dodaj do ekranu głównego”.');
+  });
 
   /* ZIOŁA */
   let fq = '', fg = '';

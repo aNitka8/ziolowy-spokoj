@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.6.1 – 2026-12-28
+- Karta instalacji ładniejsza i widoczna od razu: ikonka telefonu, 3 kroki (inne dla iPhone’a i Androida), duży przycisk „Dodaj na ekran główny”.
+
 ## 0.6.0 – 2026-12-28
 - Instalacja na telefonie: karta „Zainstaluj na telefonie” (przycisk na Androidzie, instrukcja dla iPhone’a) na starcie i w Poradach.
 
