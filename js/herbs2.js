@@ -1,7 +1,7 @@
 /* Ziołowy Spokój – więcej ziół (część 2). Informacje ogólne, nie zastępują porady lekarza. */
 (function () {
   const Z = window.ZS;
-  Z.goals.push(['skora', '✨ Skóra i włosy'], ['krazenie', '❤️ Serce i krążenie'], ['kaszel', '🫁 Kaszel i gardło'], ['adapt', '🧘 Stres i nastrój']);
+  Z.goals.push(['skora', '✨ Skóra i włosy'], ['krazenie', '❤️ Serce i krążenie'], ['kaszel', '🗣️ Kaszel i gardło'], ['adapt', '🧘 Stres i nastrój']);
   Object.assign(Z.tags, {
     salicyl: 'Uczulenie na aspirynę (salicylany)',
     padaczka: 'Padaczka',

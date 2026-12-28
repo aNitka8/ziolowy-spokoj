@@ -1,4 +1,9 @@
 # Historia zmian
+## v0.4.0 (2026-12-28)
+- Zdjęcia ziół (77 z 83) z Wikimedia Commons, z autorami i licencją pod zdjęciem (CREDITS.md).
+- Nowy kafelek „Akupresura”: 25 punktów z czytelnymi rysunkami (gdzie, na co, jak, ostrzeżenia, ciąża), 10 zestawów na dolegliwości, zasady i przeciwwskazania.
+- Nowy kafelek „Bańki”: rodzaje, przygotowanie, 7 zabiegów z rysunkami (gdzie stawiać), gdzie NIE stawiać (przód i tył), ślady, po zabiegu, błędy, przeciwwskazania, pytania.
+- Przycisk ulubionych także przy punktach akupresury.
 ## v0.3.0 (2026-12-28)
 - Ulubione: gwiazdka przy ziołach i mieszankach (zapis w telefonie).
 - Moja apteczka: zaznaczasz zioła z domu, apka pokazuje mieszanki, które zrobisz, i czego brakuje.

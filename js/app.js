@@ -1,7 +1,7 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.3.0';
+  Z.ver = '0.4.0';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);
@@ -19,6 +19,8 @@
     apteczka: svg('<path d="M16 8h16M14 13h20v26a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3z"/><path d="M14 20h20"/>', '<path d="M24 36c-5-1-7-5-6-9 5 0 7 4 6 9z" fill="#f2b705" stroke="none"/>'),
     przypomnienia: svg('<path d="M24 6a11 11 0 0 0-11 11v8l-4 6h30l-4-6v-8A11 11 0 0 0 24 6z"/><path d="M20 37a4 4 0 0 0 8 0"/>', '<circle cx="35" cy="11" r="3.5" fill="#f2b705" stroke="none"/>'),
     kalendarz: svg('<rect x="7" y="11" width="34" height="30" rx="4"/><path d="M7 20h34M16 7v8M32 7v8"/>', '<circle cx="24" cy="30" r="3.5" fill="#f2b705" stroke="none"/>'),
+    akupresura: svg('<circle cx="24" cy="24" r="6"/><circle cx="24" cy="24" r="12" opacity=".6"/><circle cx="24" cy="24" r="18" opacity=".35"/>', '<circle cx="24" cy="24" r="3.2" fill="#f2b705" stroke="none"/>'),
+    banki: svg('<path d="M9 30c0-11 6-19 15-19s15 8 15 19z"/><path d="M6 30h36M9 36h30"/>', '<circle cx="24" cy="21" r="3.6" fill="#f2b705" stroke="none"/>'),
     porady: svg('<path d="M24 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z"/><path d="M19 39h10M21 44h6"/>', '<path d="M24 14v8M20 18h8" stroke="#f2b705"/>')
   };
 
@@ -35,7 +37,10 @@
   function herbCard(h, open) {
     const cs = Object.keys(h.c || {});
     const warn = cs.length || h.u ? `<div class="warn"><b>⚠️ Z czym uważać</b><ul>${cs.map(k => `<li><b>${esc(Z.tags[k].split(' (')[0])}:</b> ${esc(h.c[k])}</li>`).join('')}${h.u ? `<li>${esc(h.u)}</li>` : ''}</ul></div>` : '';
-    return `<details class="card herb" id="h-${h.id}"${open ? ' open' : ''}><summary><span class="hn">${esc(h.n)}</span><span class="hl">${esc(h.lat)}</span></summary>
+    const im = (Z.imgs || {})[h.id];
+    const pic = im ? `<figure class="hpic"><img src="img/${im.file}" alt="${esc(h.n)}" loading="lazy"><figcaption>Zdjęcie: <a href="${esc(im.url)}" target="_blank" rel="noopener">${esc(im.author)}</a>, ${esc(im.license)}</figcaption></figure>` : '';
+    const thumb = im ? `<img class="hthumb" src="img/${im.file}" alt="" loading="lazy">` : '';
+    return `<details class="card herb" id="h-${h.id}"${open ? ' open' : ''}><summary>${thumb}<span class="hname"><span class="hn">${esc(h.n)}</span><span class="hl">${esc(h.lat)}</span></span></summary>${pic}
       <p><b>Na co:</b> ${esc(h.na)}</p><p><b>Jak stosować:</b> ${esc(h.jak)}</p>${warn}<p>${favBtn('h:' + h.id)}</p></details>`;
   }
 
@@ -47,6 +52,8 @@
       ['#/uwaga', 'uwaga', 'Uwaga!', 'Czego z czym nie łączyć'],
       ['#/menopauza', 'menopauza', 'Menopauza', 'Objawy, zioła i porady'],
       ['#/ruch', 'ruch', 'Ruch po 50', 'Sarkopenia i ćwiczenia'],
+      ['#/akupresura', 'akupresura', 'Akupresura', 'Punkty na ciele z rysunkami'],
+      ['#/banki', 'banki', 'Bańki', 'Gdzie stawiać i gdzie nie'],
       ['#/porady', 'porady', 'Porady', 'Parzenie, ciekawostki, słowniczek']
     ];
     const mine = [
@@ -198,10 +205,11 @@
   function vFav() {
     const f = ls.get('fav', []);
     const hs = f.filter(k => k.startsWith('h:')).map(k => herb(k.slice(2))).filter(Boolean);
+    const as = f.filter(k => k.startsWith('a:')).map(k => acuById(k.slice(2))).filter(Boolean);
     const ms = f.filter(k => k.startsWith('m:')).map(k => Z.mixes.find(m => mixKey(m) === k)).filter(Boolean);
     return `<h2>⭐ Ulubione</h2>${f.length ? '' : '<p class="muted">Jeszcze nic tu nie ma. W zakładce „Zioła” lub „Mieszanki” rozwiń pozycję i kliknij ☆ „Dodaj do ulubionych”.</p>'}
       ${hs.length ? '<h3>Zioła</h3>' + hs.map(h => herbCard(h)).join('') : ''}
-      ${ms.length ? '<h3>Mieszanki</h3>' + ms.map(m => mixCard(m)).join('') : ''}${noteBox()}`;
+      ${ms.length ? '<h3>Mieszanki</h3>' + ms.map(m => mixCard(m)).join('') : ''}${as.length ? '<h3>Punkty akupresury</h3>' + as.map(p => acuCard(p, true)).join('') : ''}${noteBox()}`;
   }
 
   /* APTECZKA */
@@ -291,14 +299,60 @@
         <div class="warn">⚠️ ${esc(c.uwaga)}</div></details>`).join('')}${noteBox()}`;
   }
 
-  const routes = { '': [vStart, null, 'home'], ziola: [vHerbs, bindHerbs, 'ziola'], mieszanki: [vMixes, bindMixes, 'mieszanki'], uwaga: [vWarn, bindWarn, 'uwaga'], menopauza: [vMeno, null, 'menopauza'], ruch: [vMove, bindMove, 'ruch'], porady: [vTips, null, 'home'], ulubione: [vFav, null, 'home'], apteczka: [vPantry, bindPantry, 'home'], przypomnienia: [vRem, bindRem, 'home'], kalendarz: [vCal, null, 'home'] };
+
+  /* AKUPRESURA */
+  const acuById = id => Z.acu.find(p => p.id === id);
+  function acuCard(p, noId) {
+    return `<details class="card acu"${noId ? '' : ` id="a-${p.id}"`}><summary><span class="acuthumb">${Z.acuSvg(p.reg, p.pts.map(x => [x[0], x[1], '']))}</span><span class="hname"><span class="hn">${esc(p.pl)}</span><span class="hl">${esc(p.id.replace('EXHN', 'EX-HN'))} · ${esc(p.n)}${p.ciaza ? ' · ⚠️ ciąża' : ''}</span></span></summary>
+      <figure class="hpic">${Z.acuSvg(p.reg, p.pts)}<figcaption>${esc(Z.regionCap[p.reg])}. Rysunek poglądowy: kieruj się opisem i własnym ciałem.</figcaption></figure>
+      <p><b>📍 Gdzie:</b> ${esc(p.where)}</p><p><b>🎯 Na co:</b> ${esc(p.use)}</p><p><b>👆 Jak:</b> ${esc(p.how)}</p>
+      ${p.warn ? `<div class="warn">⚠️ ${esc(p.warn)}</div>` : ''}<p>${favBtn('a:' + p.id)}</p></details>`;
+  }
+  function vAcu() {
+    const groups = [...new Set(Z.acu.map(p => p.grp))];
+    return `<h2>👆 Akupresura</h2>
+      <div class="card"><p>${esc(Z.acuIntro)}</p></div>
+      <h3>🧭 Jak to robić</h3>${cards(Z.acuHow)}
+      <h3>✅ Zestawy na dolegliwości</h3><p class="muted">Kliknij zestaw, żeby zobaczyć punkty.</p>
+      ${Z.acuSets.map(st => `<details class="card"><summary><span class="hn">${st[0]}</span></summary>${st[1].map(id => acuCard(acuById(id), true)).join('')}<p class="muted">Każdy punkt 30–60 sekund, 1–2 razy dziennie.</p></details>`).join('')}
+      <h3>📍 Wszystkie punkty (${Z.acu.length})</h3>
+      ${groups.map(g => `<h4>${esc(g)}</h4>${Z.acu.filter(p => p.grp === g).map(p => acuCard(p)).join('')}`).join('')}
+      <h3>🛑 Kiedy nie i uważaj</h3><div class="alarm"><ul>${Z.acuStop.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>${noteBox()}`;
+  }
+
+  /* BAŃKI */
+  function cupCard(p) {
+    return `<details class="card acu"><summary><span class="acuthumb cupthumb">${Z.cupSvg(p.fig, p.o)}</span><span class="hname"><span class="hn">${p.ico} ${esc(p.n)}</span><span class="hl">${esc(p.type)}</span></span></summary>
+      <figure class="hpic">${Z.cupSvg(p.fig, p.o)}<figcaption>Rysunek poglądowy. Numery to kolejność baniek, strzałki to kierunek ruchu bańki.</figcaption></figure>
+      <p><b>🎯 Na co:</b> ${esc(p.for)}</p><p><b>📍 Gdzie:</b> ${esc(p.where)}</p><p><b>🔴 Ile baniek:</b> ${esc(p.cups)} <b>⏱️ Czas:</b> ${esc(p.time)}</p>
+      <p><b>Krok po kroku:</b></p><ol class="steps">${p.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+      ${p.warn ? `<div class="warn">⚠️ ${esc(p.warn)}</div>` : ''}</details>`;
+  }
+  function vCup() {
+    return `<h2>🔴 Bańki</h2><div class="card"><p>${esc(Z.cupIntro)}</p></div>
+      <div class="alarm"><b>⛔ Najpierw sprawdź, czy możesz</b><ul>${Z.cupNo.slice(0, 5).map(x => `<li>${esc(x)}</li>`).join('')}</ul><p><a href="#/banki-nie">Pełna lista przeciwwskazań</a></p></div>
+      <h3>🧰 Rodzaje baniek</h3>${Z.cupTypes.map(t => `<div class="card flat"><b>${esc(t[0])}</b> <span class="tag">${esc(t[2])}</span><p>${esc(t[1])}</p></div>`).join('')}
+      <h3>📋 Przygotowanie</h3><ul class="plain">${Z.cupPrep.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <h3>✅ Gdzie i jak stawiać (z rysunkami)</h3>${Z.cupProtocols.map(cupCard).join('')}
+      <h3>🪜 Ogólnie krok po kroku</h3>${Z.cupSteps.map(s => `<div class="card flat step"><span class="sn">${s[0]}</span><div><b>${esc(s[1])}</b><p>${esc(s[2])}</p></div></div>`).join('')}
+      <h3>🚫 Gdzie NIE stawiać</h3>
+      <div class="twin"><figure class="hpic">${Z.cupSvg(Z.cupNoFront.fig, Z.cupNoFront.o)}<figcaption>Przód</figcaption></figure><figure class="hpic">${Z.cupSvg(Z.cupNoBack.fig, Z.cupNoBack.o)}<figcaption>Tył</figcaption></figure></div>
+      ${Z.cupNoList.map(x => `<div class="combo stop"><b>⛔ ${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join('')}
+      <h3>🔎 Co oznaczają ślady</h3>${cards(Z.cupMarks)}
+      <h3>🌿 Po zabiegu</h3><ul class="plain">${Z.cupAfter.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <h3>⚠️ Najczęstsze błędy</h3><ul class="plain">${Z.cupMistakes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <h3>🚫 Przeciwwskazania</h3><div class="alarm"><ul>${Z.cupNo.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <h3>❓ Pytania</h3>${cards(Z.cupFaq)}${noteBox()}`;
+  }
+
+  const routes = { '': [vStart, null, 'home'], ziola: [vHerbs, bindHerbs, 'ziola'], mieszanki: [vMixes, bindMixes, 'mieszanki'], uwaga: [vWarn, bindWarn, 'uwaga'], menopauza: [vMeno, null, 'menopauza'], ruch: [vMove, bindMove, 'ruch'], porady: [vTips, null, 'home'], ulubione: [vFav, null, 'home'], apteczka: [vPantry, bindPantry, 'home'], przypomnienia: [vRem, bindRem, 'home'], kalendarz: [vCal, null, 'home'], akupresura: [vAcu, null, 'home'], banki: [vCup, null, 'home'], 'banki-nie': [vCup, null, 'home'] };
   function render() {
     const parts = location.hash.replace(/^#\/?/, '').split('/');
     const r = routes[parts[0]] || routes[''];
     $app.innerHTML = r[0]();
     if (r[1]) r[1]();
     document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === r[2]));
-    if (parts[0] === 'ziola' && parts[1]) {
+    if (parts[0] === 'akupresura' && parts[1]) { const el = document.getElementById('a-' + parts[1]); if (el) { el.open = true; el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -70); } } else if (parts[0] === 'ziola' && parts[1]) {
       fq = ''; fg = ''; fillHerbs();
       const el = document.getElementById('h-' + parts[1]);
       if (el) { el.open = true; el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -70); }
