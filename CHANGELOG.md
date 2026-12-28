@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.7.9 – 2026-12-28
+- Ikony w karcie dnia i poradzie z profesjonalnego zestawu Lucide: kalendarz z sercem (święto), prezent (imieniny), żarówka z żółtym wypełnieniem (porada), kropla z błękitnym wypełnieniem (pij wodę). Koniec z emoji.
+
 ## 0.7.8 – 2026-12-28
 - Data w karcie dnia z powrotem w ciemnym turkusie (wybór Anity).
 

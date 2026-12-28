@@ -85,3 +85,6 @@ derivative work: Ginkgotree (talk) | CC BY-SA 3.0 | https://commons.wikimedia.or
 | zurawina.jpg | Photo by Keith Weller | Public domain | https://commons.wikimedia.org/wiki/File:Cranberry_bog.jpg |
 
 Rysunki punktów akupresury i baniek wykonano własnoręcznie w kodzie (js/akupresura.js, js/banki.js); nie wymagają źródeł.
+
+## Ikony
+Ikony: Lucide (lucide.dev), licencja ISC – kalendarz z sercem, prezent, żarówka, kropla.

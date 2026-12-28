@@ -1,13 +1,21 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.7.8';
+  Z.ver = '0.7.9';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);
 
   /* ładne ikony liniowe (turkus + złoty akcent) */
   const svg = (d, extra) => `<svg viewBox="0 0 48 48" fill="none" stroke="#1c6f7a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}${extra || ''}</svg>`;
+  /* ikony Lucide (ISC, lucide.dev) – profesjonalny zestaw; turkusowa kreska + kolorowe wypełnienie */
+  const lu = (d, fill) => `<svg viewBox="0 0 24 24" fill="none" stroke="#1c6f7a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d.replace('<path', '<path fill="' + (fill || 'none') + '"')}</svg>`;
+  const LU = {
+    swieto: lu('<path d="M12.127 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5.125"/><path d="M14.62 17.8A2.25 2.25 0 1 1 18 14.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z" fill="#ff9fb0"/><path d="M16 2v3"/><path d="M3 9h18"/><path d="M8 2v3"/>'),
+    prezent: lu('<path d="M12 7v14"/><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5"/><rect x="3" y="7" width="18" height="4" rx="1" fill="#ffd54a"/>'),
+    pomysl: lu('<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>', '#ffd54a'),
+    kropla: lu('<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7"/>', '#9fd8f5')
+  };
   const IC = {
     home: svg('<path d="M7 23L24 8l17 15"/><path d="M11 21v19h26V21"/><path d="M20 40V28h8v12"/>'),
     ziola: svg('<path d="M24 43V18"/><path d="M24 30c-9 0-14-6-14-14 9 0 14 6 14 14z"/><path d="M24 23c8 0 13-5 13-13-8 0-13 5-13 13z"/><path d="M24 38c-6 0-9-4-9-9 6 0 9 4 9 9z"/>', '<circle cx="37" cy="36" r="3" fill="#f2b705" stroke="none"/>'),
@@ -67,7 +75,7 @@
     return `<section class="hero"><h1 class="motto">W zdrowym ciele zdrowy <span class="mw">ruch</span> <span class="mr">!</span></h1><p>Zioła, mieszanki, dobre nawyki</p></section>
       ${dzisCard()}
       <a class="today" href="#/kalendarz"><b><i class="mini">${IC.kalendarz}</i> ${mo.m}</b><span>${esc(mo.robimy.split('. ')[0])}.</span></a>
-      <div class="today alt"><b>💡 ${esc(dayTip[0])}</b><span>${esc(dayTip[1])}</span></div>
+      <div class="today alt"><b><i class="mini">${/wod/i.test(dayTip[0]) ? LU.kropla : LU.pomysl}</i> ${esc(dayTip[0])}</b><span>${esc(dayTip[1])}</span></div>
       <div class="grid g3">${parts.map(p => `<a class="tile" href="${p[0]}"><span class="ti">${IC[p[1]]}</span><b>${p[2]}</b><small>${p[3]}</small></a>`).join('')}</div>
       ${installCard()}${noteBox()}`;
   }
@@ -325,9 +333,9 @@
   function dzisCard() {
     const t = Z.dzis(new Date());
     const dt = t.date.toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' });
-    return `<details class="dzis"><summary><small>${esc(dt.charAt(0).toUpperCase() + dt.slice(1))}</small>${t.names.length ? `<span>🎉 ${esc(t.names[0])}</span>` : ''}<em>więcej ▾</em></summary>
-      ${t.names.length > 1 ? `<p>🎉 ${t.names.slice(1, 3).map(esc).join(' · ')}</p>` : ''}
-      ${t.saints ? `<p>🎂 <b>Imieniny:</b> ${esc(t.saints)}</p>` : ''}
+    return `<details class="dzis"><summary><small>${esc(dt.charAt(0).toUpperCase() + dt.slice(1))}</small>${t.names.length ? `<span><i class="mini">${LU.swieto}</i> ${esc(t.names[0])}</span>` : ''}<em>więcej ▾</em></summary>
+      ${t.names.length > 1 ? `<p><i class="mini">${LU.swieto}</i> ${t.names.slice(1, 3).map(esc).join(' · ')}</p>` : ''}
+      ${t.saints ? `<p><i class="mini">${LU.prezent}</i> <b>Imieniny:</b> ${esc(t.saints)}</p>` : ''}
       <p class="dzis-p">„${esc(t.proverb)}”</p></details>`;
   }
 
