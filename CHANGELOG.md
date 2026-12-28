@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.7.7 – 2026-12-28
+- Data w karcie dnia (np. „Poniedziałek, 28 grudnia”) w ciepłym pomarańczowym kolorze.
+
 ## 0.7.6 – 2026-12-28
 - Wykrzyknik w mottcie żółty.
 
