@@ -1,7 +1,7 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.6.3';
+  Z.ver = '0.6.4';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);
@@ -53,13 +53,13 @@
       ['#/akupresura', 'akupresura', 'Akupresura', 'Punkty na ciele z rysunkami'],
       ['#/menopauza', 'menopauza', 'Menopauza', 'Objawy, zioła i porady'],
       ['#/ruch', 'ruch', 'Ruch po 50', 'Sarkopenia i ćwiczenia'],
-      ['#/uwaga', 'uwaga', 'Uwaga!', 'Czego z czym nie łączyć'],
       ['#/banki', 'banki', 'Bańki', 'Gdzie stawiać i gdzie nie'],
+      ['#/ulubione', 'ulubione', 'Ulubione', 'Zioła i mieszanki z gwiazdką'],
+      ['#/apteczka', 'apteczka', 'Moja apteczka', 'Co mam w domu i co z tego zrobię'],
+      ['#/uwaga', 'uwaga', 'Uwaga!', 'Czego z czym nie łączyć'],
       ['#/porady', 'porady', 'Porady', 'Parzenie, ciekawostki, słowniczek']
     ];
     const mine = [
-      ['#/ulubione', 'ulubione', 'Ulubione', 'Zioła i mieszanki z gwiazdką'],
-      ['#/apteczka', 'apteczka', 'Moja apteczka', 'Co mam w domu i co z tego zrobię'],
       ['#/przypomnienia', 'przypomnienia', 'Przypomnienia', 'Napar, ćwiczenia, spacer w telefonie']
     ];
     const mo = Z.calendar[new Date().getMonth()];

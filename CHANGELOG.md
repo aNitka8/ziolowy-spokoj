@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.6.4 – 2026-12-28
+- Kafelki: rząd 3 Bańki, Ulubione, Moja apteczka; dalej Uwaga!, Porady, Przypomnienia.
+
 ## 0.6.3 – 2026-12-28
 - Kafelki: rząd 1 Zioła, Mieszanki, Kalendarz; rząd 2 Akupresura, Menopauza, Ruch; potem Uwaga!, Bańki, Porady.
 
