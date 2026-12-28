@@ -1,7 +1,7 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.5.0';
+  Z.ver = '0.5.1';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);
@@ -197,7 +197,7 @@
     return `<h2>💡 Porady</h2>${cards(all)}
       <h2>✨ Ciekawostki</h2>${cards(Z.trivia)}
       <h2>📖 Słowniczek</h2>${Z.glossary.map(g => `<div class="card flat"><b>${esc(g[0])}</b><p>${esc(g[1])}</p></div>`).join('')}
-      <p class="muted">Ziołowy Spokój v${Z.ver}</p>${noteBox()}`;
+      <p class="muted">Niezłe Ziółko v${Z.ver}</p>${noteBox()}`;
   }
 
 

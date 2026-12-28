@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.5.1 – 2026-12-28
+- Nazwa apki (karta przeglądarki, ikona na telefonie): Niezłe Ziółko. Nagłówek w apce zostaje Ziołowy Spokój z mottem.
+
 ## 0.5.0 – 2026-12-28
 - Akupresura: 35 punktów (10 nowych: PC7, TE3, ST7, EX-HN1, Anmian, GV14, BL32, CV4, SP9, ST40), 5 nowych zestawów (komputer, szczęki, wieczór, miesiączki, skupienie).
 - Rysunki: linie z miarą w palcach („3 palce”, „4 palce”) od punktu orientacyjnego, schemat miary palcami.
