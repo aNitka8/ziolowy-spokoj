@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.6.6 – 2026-12-28
+- Kafelki na starcie zawsze po 3 w rzędzie (także na telefonie), mniejsze i wyśrodkowane: 4 równe rzędy.
+
 ## 0.6.5 – 2026-12-28
 - Kafelki: rząd 4 Porady, Przypomnienia, Uwaga!; usunięty podział „Dla mnie” (wszystkie kafelki w jednej siatce).
 
