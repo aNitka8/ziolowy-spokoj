@@ -1,7 +1,7 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.6.2';
+  Z.ver = '0.6.3';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);
@@ -50,10 +50,10 @@
       ['#/ziola', 'ziola', 'Zioła', 'Na co pomagają i jak je stosować'],
       ['#/mieszanki', 'mieszanki', 'Mieszanki', 'Gotowe przepisy na herbaty'],
       ['#/kalendarz', 'kalendarz', 'Kalendarz ziół', 'Co i kiedy zbierać'],
-      ['#/uwaga', 'uwaga', 'Uwaga!', 'Czego z czym nie łączyć'],
+      ['#/akupresura', 'akupresura', 'Akupresura', 'Punkty na ciele z rysunkami'],
       ['#/menopauza', 'menopauza', 'Menopauza', 'Objawy, zioła i porady'],
       ['#/ruch', 'ruch', 'Ruch po 50', 'Sarkopenia i ćwiczenia'],
-      ['#/akupresura', 'akupresura', 'Akupresura', 'Punkty na ciele z rysunkami'],
+      ['#/uwaga', 'uwaga', 'Uwaga!', 'Czego z czym nie łączyć'],
       ['#/banki', 'banki', 'Bańki', 'Gdzie stawiać i gdzie nie'],
       ['#/porady', 'porady', 'Porady', 'Parzenie, ciekawostki, słowniczek']
     ];

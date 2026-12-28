@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.6.3 – 2026-12-28
+- Kafelki: rząd 1 Zioła, Mieszanki, Kalendarz; rząd 2 Akupresura, Menopauza, Ruch; potem Uwaga!, Bańki, Porady.
+
 ## 0.6.2 – 2026-12-28
 - Kafelki na starcie: najpierw Zioła, Mieszanki, Kalendarz ziół (reszta do uporządkowania).
 
