@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.9.8 – 2026-12-28
+- Start: tło z mottem szare (grafit) jak ikona.
+
 ## 0.9.7 – 2026-12-28
 - Ikona: grafitowe tło zamiast turkusowego.
 
