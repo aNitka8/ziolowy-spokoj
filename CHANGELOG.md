@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.9.7 – 2026-12-28
+- Ikona: grafitowe tło zamiast turkusowego.
+
 ## 0.9.6 – 2026-12-28
 - Ikona: litera Z jak w oryginale, zmieniony tylko kolor listka.
 
