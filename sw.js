@@ -1,4 +1,4 @@
-const CACHE = 'zs-0.1.0';
+const CACHE = 'zs-0.1.1';
 const FILES = ['./', 'index.html', 'css/style.css', 'js/herbs.js', 'js/content.js', 'js/app.js', 'manifest.webmanifest', 'icons/ziolowy-spokoj.svg', 'icons/ziolowy-spokoj-192.png', 'icons/ziolowy-spokoj-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('zs-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
