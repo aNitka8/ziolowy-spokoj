@@ -1,7 +1,7 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.6.4';
+  Z.ver = '0.6.5';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);
@@ -56,11 +56,11 @@
       ['#/banki', 'banki', 'Bańki', 'Gdzie stawiać i gdzie nie'],
       ['#/ulubione', 'ulubione', 'Ulubione', 'Zioła i mieszanki z gwiazdką'],
       ['#/apteczka', 'apteczka', 'Moja apteczka', 'Co mam w domu i co z tego zrobię'],
-      ['#/uwaga', 'uwaga', 'Uwaga!', 'Czego z czym nie łączyć'],
-      ['#/porady', 'porady', 'Porady', 'Parzenie, ciekawostki, słowniczek']
+      ['#/porady', 'porady', 'Porady', 'Parzenie, ciekawostki, słowniczek'],
+      ['#/przypomnienia', 'przypomnienia', 'Przypomnienia', 'Napar, ćwiczenia, spacer w telefonie'],
+      ['#/uwaga', 'uwaga', 'Uwaga!', 'Czego z czym nie łączyć']
     ];
     const mine = [
-      ['#/przypomnienia', 'przypomnienia', 'Przypomnienia', 'Napar, ćwiczenia, spacer w telefonie']
     ];
     const mo = Z.calendar[new Date().getMonth()];
     const dayTip = [...Z.tips, ...Z.tips2, ...Z.trivia][Math.floor(Date.now() / 864e5) % (Z.tips.length + Z.tips2.length + Z.trivia.length)];
@@ -69,7 +69,6 @@
       <a class="today" href="#/kalendarz"><b><i class="mini">${IC.kalendarz}</i> ${mo.m}</b><span>${esc(mo.robimy.split('. ')[0])}.</span></a>
       <div class="today alt"><b>💡 ${esc(dayTip[0])}</b><span>${esc(dayTip[1])}</span></div>
       <div class="grid">${parts.map(p => `<a class="tile" href="${p[0]}"><span class="ti">${IC[p[1]]}</span><b>${p[2]}</b><small>${p[3]}</small></a>`).join('')}</div>
-      <h3>Dla mnie</h3><div class="grid">${mine.map(p => `<a class="tile" href="${p[0]}"><span class="ti">${IC[p[1]]}</span><b>${p[2]}</b><small>${p[3]}</small></a>`).join('')}</div>
       ${installCard()}${noteBox()}`;
   }
 

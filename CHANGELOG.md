@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.6.5 – 2026-12-28
+- Kafelki: rząd 4 Porady, Przypomnienia, Uwaga!; usunięty podział „Dla mnie” (wszystkie kafelki w jednej siatce).
+
 ## 0.6.4 – 2026-12-28
 - Kafelki: rząd 3 Bańki, Ulubione, Moja apteczka; dalej Uwaga!, Porady, Przypomnienia.
 
