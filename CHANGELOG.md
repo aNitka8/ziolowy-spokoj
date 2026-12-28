@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.12.3 – 2026-12-28
+- Ikona „Domowe sposoby”: obrys serca jak w oryginale, w środku wypełnione zielonym.
+
 ## 0.12.2 – 2026-12-28
 - Ikona „Domowe sposoby”: serce zielone.
 
