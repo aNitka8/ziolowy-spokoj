@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.7.8 – 2026-12-28
+- Data w karcie dnia z powrotem w ciemnym turkusie (wybór Anity).
+
 ## 0.7.7 – 2026-12-28
 - Data w karcie dnia (np. „Poniedziałek, 28 grudnia”) w ciepłym pomarańczowym kolorze.
 
