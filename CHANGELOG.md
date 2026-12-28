@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.10.2 – 2026-12-28
+- Porady: zioła i parzenie oraz ciekawostki zielarskie (ze słowniczkiem) to teraz kafelki obok wiedzy o jedzeniu.
+
 ## 0.10.1 – 2026-12-28
 - Ramka „Coś Ci dolega?” w Poradach mniejsza (mniejsze litery i odstępy).
 
