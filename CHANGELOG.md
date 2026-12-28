@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.7.1 – 2026-12-28
+- Pole z mottem: turkus + limonkowy napis (wybór Anity, wersja 1).
+
 ## 0.7.0 – 2026-12-28
 - Motto na starcie: „W zdrowym ciele zdrowy ruch”.
 

@@ -134,3 +134,6 @@ h4{margin:1rem 0 .3rem;color:var(--tur2)}
 .logo .h4{color:#d6efeb}
 .logo .a2{-webkit-text-fill-color:#d4f56b;color:#d4f56b}
 .logo .h4{color:#fff}
+.hero{background:linear-gradient(135deg,#0b4f58,#1c6f7a)}
+.hero h1.motto{color:#d4f56b}
+.hero p{color:#fff}
