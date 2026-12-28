@@ -2,8 +2,8 @@
 ## 0.9.2 – 2026-12-28
 - Nowa ikonka aplikacji: litera Z z listkiem i rumiankiem (wybor Anity).
 
-## 0.9.2 – 2026-12-28
-- Nowa ikona apki (wybór Anity): NZ z rumiankiem i listkiem, ciemny turkus. Favicon i ikona na telefonie.
+## 0.9.3 – 2026-12-28
+- Ikona apki (ostateczny wybór Anity): NZ z rumiankiem i listkiem, ciemny turkus (zastępuje literę Z z 0.9.2). Favicon PNG, bez starego SVG.
 
 ## 0.9.1 – 2026-12-28
 - Ostrzeżenia sanepidu: pokazujemy wszystkie (nie tylko o ziołach), jak w Aldonie.

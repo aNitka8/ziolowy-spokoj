@@ -1,5 +1,5 @@
-const CACHE = 'zs-0.9.2';
-const FILES = ['./', 'index.html', 'css/style.css', 'js/days.js', 'js/dzis.js', 'js/alerts.js', 'js/herbs.js', 'js/herbs2.js', 'js/content.js', 'js/content2.js', 'js/content3.js', 'js/images.js', 'js/akupresura.js', 'js/banki.js', 'js/app.js', 'manifest.webmanifest', 'icons/ziolowy-spokoj.svg', 'icons/ziolowy-spokoj-192.png', 'icons/ziolowy-spokoj-512.png'];
+const CACHE = 'zs-0.9.3';
+const FILES = ['./', 'index.html', 'css/style.css', 'js/days.js', 'js/dzis.js', 'js/alerts.js', 'js/herbs.js', 'js/herbs2.js', 'js/content.js', 'js/content2.js', 'js/content3.js', 'js/images.js', 'js/akupresura.js', 'js/banki.js', 'js/app.js', 'manifest.webmanifest', 'icons/ziolowy-spokoj-192.png', 'icons/ziolowy-spokoj-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('zs-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
