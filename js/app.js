@@ -1,7 +1,7 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.8.0';
+  Z.ver = '0.8.1';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);
@@ -9,7 +9,7 @@
   /* ładne ikony liniowe (turkus + złoty akcent) */
   const svg = (d, extra) => `<svg viewBox="0 0 48 48" fill="none" stroke="#1c6f7a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}${extra || ''}</svg>`;
   /* ikony Lucide (ISC, lucide.dev) – profesjonalny zestaw; turkusowa kreska + kolorowe wypełnienie */
-  const lu = (d, fill) => `<svg viewBox="0 0 24 24" fill="none" stroke="#1c6f7a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d.replace('<path', '<path fill="' + (fill || 'none') + '"')}</svg>`;
+  const lu = (d, fill) => `<svg viewBox="0 0 24 24" fill="none" stroke="#1c6f7a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${fill ? d.replace('<path', '<path fill="' + fill + '"') : d}</svg>`;
   const LU = {
     swieto: lu('<path d="M12.127 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5.125"/><path d="M14.62 17.8A2.25 2.25 0 1 1 18 14.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z" fill="#ff9fb0"/><path d="M16 2v3"/><path d="M3 9h18"/><path d="M8 2v3"/>'),
     kwiat: lu('<path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5" fill="#ffc9d6"/><circle cx="12" cy="12" r="3" fill="#f2b705"/>'),

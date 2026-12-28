@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.8.1 – 2026-12-28
+- Naprawa: kwiatek przy imieninach ma różowe płatki (wcześniej wypełnienie się nie pokazywało).
+
 ## 0.8.0 – 2026-12-28
 - Imieniny: ikona kwiatu (różowe płatki, złoty środek) zamiast prezentu.
 
