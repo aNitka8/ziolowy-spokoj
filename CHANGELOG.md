@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.9.0 – 2026-12-28
+- Ostrzeżenia sanepidu (GIS) jak w Aldonie, ale tylko o ziołach, herbatach i suplementach: mały biały pasek z pulsującym czerwonym wykrzyknikiem na starcie i strona #/sanepid. Automat GitHub Actions odświeża gis.json 2 razy dziennie.
+
 ## 0.8.5 – 2026-12-28
 - Imieniny: kwiatek i porada: żarówka z zestawu OpenMoji (wybór Anity). Ikona święta trochę mniejsza.
 

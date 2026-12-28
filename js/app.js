@@ -1,7 +1,7 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.8.5';
+  Z.ver = '0.9.0';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);
@@ -74,6 +74,7 @@
     const dayTip = [...Z.tips, ...Z.tips2, ...Z.trivia][Math.floor(Date.now() / 864e5) % (Z.tips.length + Z.tips2.length + Z.trivia.length)];
     return `<section class="hero"><h1 class="motto">W zdrowym ciele zdrowy <span class="mw">ruch</span> <span class="mr">!</span></h1><p>Zioła, mieszanki, dobre nawyki</p></section>
       ${dzisCard()}
+      ${alertBanner()}
       <a class="today" href="#/kalendarz"><b><i class="mini">${IC.kalendarz}</i> ${mo.m}</b><span>${esc(mo.robimy.split('. ')[0])}.</span></a>
       <div class="today alt"><b><i class="mini ${/wod/i.test(dayTip[0]) ? "" : "om"}">${/wod/i.test(dayTip[0]) ? LU.kropla : LU.pomysl}</i> ${esc(dayTip[0])}</b><span>${esc(dayTip[1])}</span></div>
       <div class="grid g3">${parts.map(p => `<a class="tile" href="${p[0]}"><span class="ti">${IC[p[1]]}</span><b>${p[2]}</b><small>${p[3]}</small></a>`).join('')}</div>
@@ -339,6 +340,22 @@
       <p class="dzis-p">„${esc(t.proverb)}”</p></details>`;
   }
 
+  /* OSTRZEŻENIA SANEPIDU (GIS) */
+  function alertBanner() {
+    const f = Z.alerts.fresh(); if (!f.length) return '';
+    return `<a class="gisbar" href="#/sanepid"><span class="gisx">!</span><span class="gist"><b>Sanepid: ${f.length} ${f.length === 1 ? 'nowe ostrzeżenie' : 'nowe ostrzeżenia'} o ziołach i suplementach</b><small>${esc(Z.alerts.date(f[0].date))}: ${esc(Z.alerts.short(f[0].title).slice(0, 90))}…</small></span><span class="gisg">›</span></a>`;
+  }
+  function vGis() {
+    const A = Z.alerts, fresh = A.fresh(), rel = A.relevant();
+    const row = x => `<a class="gisrow${fresh.indexOf(x) >= 0 ? ' new' : ''}" href="${esc(x.url)}" target="_blank" rel="noopener"><small>${fresh.indexOf(x) >= 0 ? 'NOWE · ' : ''}${esc(A.date(x.date))}</small><span>${esc(A.short(x.title))}</span></a>`;
+    const html = `<h2>Ostrzeżenia sanepidu</h2>
+      <p class="muted">Pokazuję ostrzeżenia Głównego Inspektoratu Sanitarnego, które dotyczą ziół, herbat, suplementów i podobnych produktów. ${A.checked ? 'Sprawdzone: ' + esc(A.date(A.checked)) + '.' + (A.stale() ? ' Lista może być nieaktualna.' : '') : ''}</p>
+      ${rel.length ? rel.slice(0, 8).map(row).join('') : '<div class="card flat"><p>Teraz nie ma ostrzeżeń o ziołach i suplementach. 🌿</p></div>'}
+      <p><a class="btn" href="https://www.gov.pl/web/gis/ostrzezenia" target="_blank" rel="noopener">Wszystkie ostrzeżenia GIS</a></p>${noteBox()}`;
+    A.read();
+    return html;
+  }
+
   /* AKUPRESURA */
   const acuById = id => Z.acu.find(p => p.id === id);
   function acuCard(p, noId) {
@@ -384,7 +401,7 @@
       <h3>❓ Pytania</h3>${cards(Z.cupFaq)}${noteBox()}`;
   }
 
-  const routes = { '': [vStart, null, 'home'], ziola: [vHerbs, bindHerbs, 'ziola'], mieszanki: [vMixes, bindMixes, 'mieszanki'], uwaga: [vWarn, bindWarn, 'uwaga'], menopauza: [vMeno, null, 'menopauza'], ruch: [vMove, bindMove, 'ruch'], porady: [vTips, null, 'home'], ulubione: [vFav, null, 'home'], apteczka: [vPantry, bindPantry, 'home'], przypomnienia: [vRem, bindRem, 'home'], kalendarz: [vCal, null, 'home'], akupresura: [vAcu, null, 'home'], banki: [vCup, null, 'home'], 'banki-nie': [vCup, null, 'home'] };
+  const routes = { '': [vStart, null, 'home'], ziola: [vHerbs, bindHerbs, 'ziola'], mieszanki: [vMixes, bindMixes, 'mieszanki'], uwaga: [vWarn, bindWarn, 'uwaga'], menopauza: [vMeno, null, 'menopauza'], ruch: [vMove, bindMove, 'ruch'], porady: [vTips, null, 'home'], ulubione: [vFav, null, 'home'], apteczka: [vPantry, bindPantry, 'home'], przypomnienia: [vRem, bindRem, 'home'], kalendarz: [vCal, null, 'home'], sanepid: [vGis, null, 'home'], akupresura: [vAcu, null, 'home'], banki: [vCup, null, 'home'], 'banki-nie': [vCup, null, 'home'] };
   function render() {
     const parts = location.hash.replace(/^#\/?/, '').split('/');
     const r = routes[parts[0]] || routes[''];
@@ -406,5 +423,6 @@
   });
   window.addEventListener('hashchange', render);
   render();
+  Z.alerts.load(() => { if (['', 'sanepid'].includes(location.hash.replace(/^#\/?/, '').split('/')[0])) render(); });
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
 })();
