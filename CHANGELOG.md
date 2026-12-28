@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.6.2 – 2026-12-28
+- Kafelki na starcie: najpierw Zioła, Mieszanki, Kalendarz ziół (reszta do uporządkowania).
+
 ## 0.6.1 – 2026-12-28
 - Karta instalacji ładniejsza i widoczna od razu: ikonka telefonu, 3 kroki (inne dla iPhone’a i Androida), duży przycisk „Dodaj na ekran główny”.
 

@@ -1,7 +1,7 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.6.1';
+  Z.ver = '0.6.2';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);
@@ -49,6 +49,7 @@
     const parts = [
       ['#/ziola', 'ziola', 'Zioła', 'Na co pomagają i jak je stosować'],
       ['#/mieszanki', 'mieszanki', 'Mieszanki', 'Gotowe przepisy na herbaty'],
+      ['#/kalendarz', 'kalendarz', 'Kalendarz ziół', 'Co i kiedy zbierać'],
       ['#/uwaga', 'uwaga', 'Uwaga!', 'Czego z czym nie łączyć'],
       ['#/menopauza', 'menopauza', 'Menopauza', 'Objawy, zioła i porady'],
       ['#/ruch', 'ruch', 'Ruch po 50', 'Sarkopenia i ćwiczenia'],
@@ -59,8 +60,7 @@
     const mine = [
       ['#/ulubione', 'ulubione', 'Ulubione', 'Zioła i mieszanki z gwiazdką'],
       ['#/apteczka', 'apteczka', 'Moja apteczka', 'Co mam w domu i co z tego zrobię'],
-      ['#/przypomnienia', 'przypomnienia', 'Przypomnienia', 'Napar, ćwiczenia, spacer w telefonie'],
-      ['#/kalendarz', 'kalendarz', 'Kalendarz ziół', 'Co i kiedy zbierać']
+      ['#/przypomnienia', 'przypomnienia', 'Przypomnienia', 'Napar, ćwiczenia, spacer w telefonie']
     ];
     const mo = Z.calendar[new Date().getMonth()];
     const dayTip = [...Z.tips, ...Z.tips2, ...Z.trivia][Math.floor(Date.now() / 864e5) % (Z.tips.length + Z.tips2.length + Z.trivia.length)];
