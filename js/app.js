@@ -1,7 +1,7 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.5.9';
+  Z.ver = '0.6.0';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);
@@ -70,8 +70,22 @@
       <div class="today alt"><b>💡 ${esc(dayTip[0])}</b><span>${esc(dayTip[1])}</span></div>
       <div class="grid">${parts.map(p => `<a class="tile" href="${p[0]}"><span class="ti">${IC[p[1]]}</span><b>${p[2]}</b><small>${p[3]}</small></a>`).join('')}</div>
       <h3>Dla mnie</h3><div class="grid">${mine.map(p => `<a class="tile" href="${p[0]}"><span class="ti">${IC[p[1]]}</span><b>${p[2]}</b><small>${p[3]}</small></a>`).join('')}</div>
-      ${noteBox()}`;
+      ${installCard()}${noteBox()}`;
   }
+
+  /* INSTALACJA NA TELEFONIE */
+  let instEv = null;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instEv = e; const b = document.getElementById('instbtn'); if (b) b.hidden = false; });
+  window.addEventListener('appinstalled', () => { instEv = null; document.querySelectorAll('.inst').forEach(x => x.remove()); });
+  function installCard() {
+    if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) return '';
+    return `<details class="inst card flat"><summary><b>📲 Zainstaluj na telefonie</b></summary>
+      <p><button class="btn" id="instbtn"${instEv ? '' : ' hidden'}>📥 Zainstaluj teraz</button></p>
+      <p><b>Android (Chrome):</b> kliknij trzy kropki w rogu → „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”.</p>
+      <p><b>iPhone (Safari):</b> kliknij ikonę udostępniania (kwadrat ze strzałką) → „Do ekranu początkowego”.</p>
+      <p class="muted">Po instalacji apka ma własną ikonę i działa także bez internetu.</p></details>`;
+  }
+  document.addEventListener('click', e => { if (e.target && e.target.id === 'instbtn' && instEv) { instEv.prompt(); instEv.userChoice.finally(() => { instEv = null; e.target.hidden = true; }); } });
 
   /* ZIOŁA */
   let fq = '', fg = '';
@@ -198,7 +212,7 @@
     return `<h2>💡 Porady</h2>${cards(all)}
       <h2>✨ Ciekawostki</h2>${cards(Z.trivia)}
       <h2>📖 Słowniczek</h2>${Z.glossary.map(g => `<div class="card flat"><b>${esc(g[0])}</b><p>${esc(g[1])}</p></div>`).join('')}
-      <p class="muted">Niezłe Ziółko v${Z.ver}</p>${noteBox()}`;
+      <p class="muted">Niezłe Ziółko v${Z.ver}</p>${installCard()}${noteBox()}`;
   }
 
 

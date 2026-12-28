@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.6.0 – 2026-12-28
+- Instalacja na telefonie: karta „Zainstaluj na telefonie” (przycisk na Androidzie, instrukcja dla iPhone’a) na starcie i w Poradach.
+
 ## 0.5.9 – 2026-12-28
 - Karta dnia na starcie jest dyskretna (jedna linijka, reszta po kliknięciu „więcej”).
 - Karty „miesiąc” i „pij wodę” zmniejszone.
