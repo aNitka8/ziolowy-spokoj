@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.7.0 – 2026-12-28
+- Motto na starcie: „W zdrowym ciele zdrowy ruch”.
+
 ## 0.6.9 – 2026-12-28
 - Nagłówek (wybór Anity, wersja 4): „Ziółko” limonkowe (#d4f56b), „ziołowe sposoby” białe pismem jak „Home”.
 
