@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.10.3 – 2026-12-28
+- Porady: nowa kolejność kafelków (zioła i parzenie, ciekawostki zielarskie, duety, potem reszta).
+
 ## 0.10.2 – 2026-12-28
 - Porady: zioła i parzenie oraz ciekawostki zielarskie (ze słowniczkiem) to teraz kafelki obok wiedzy o jedzeniu.
 

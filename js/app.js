@@ -1,7 +1,7 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.10.2';
+  Z.ver = '0.10.3';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);
@@ -241,7 +241,7 @@
     const all = [...Z.tips, ...Z.tips2];
     return `<h2>💡 Porady</h2>
       <h2>Wybierz temat</h2><p class="muted">Dla wszystkich. Przy niektórych tematach o jedzeniu jest uwaga dla osób bez glutenu.</p>
-      <div class="grid g3">${[['top', 'Gdzie najwięcej?', 'W czym jest witamina'], ['daily', 'Ile dziennie?', 'Normy dla dorosłych'], ['duos', 'Duety', 'Co z czym jeść'], ['cooking', 'Gotowanie', 'Jak nie tracić witamin'], ['diab', 'Cukrzyca', 'Informacje dla cukrzyków'], ['gi', 'Indeks glikemiczny', 'Co podnosi cukier'], ['store', 'Przechowywanie', 'Ile co wytrzyma'], ['parzenie', 'Zioła i parzenie', 'Jak parzyć i stosować'], ['ciekawostki', 'Ciekawostki zielarskie', 'Ciekawostki i słowniczek']].map(t => `<a class="tile" href="#/${t[0]}"><span class="ti">${LUF[t[0]]}</span><b>${t[1]}</b><small>${t[2]}</small></a>`).join('')}</div>
+      <div class="grid g3">${[['parzenie', 'Zioła i parzenie', 'Jak parzyć i stosować'], ['ciekawostki', 'Ciekawostki zielarskie', 'Ciekawostki i słowniczek'], ['duos', 'Duety', 'Co z czym jeść'], ['top', 'Gdzie najwięcej?', 'W czym jest witamina'], ['daily', 'Ile dziennie?', 'Normy dla dorosłych'], ['cooking', 'Gotowanie', 'Jak nie tracić witamin'], ['diab', 'Cukrzyca', 'Informacje dla cukrzyków'], ['gi', 'Indeks glikemiczny', 'Co podnosi cukier'], ['store', 'Przechowywanie', 'Ile co wytrzyma']].map(t => `<a class="tile" href="#/${t[0]}"><span class="ti">${LUF[t[0]]}</span><b>${t[1]}</b><small>${t[2]}</small></a>`).join('')}</div>
       <div id="ald-sym"></div>
       <p class="muted">Niezłe Ziółko v${Z.ver}</p>${installCard()}${noteBox()}`;
   }
