@@ -1,4 +1,10 @@
 # Historia zmian
+## 0.8.5 – 2026-12-28
+- Imieniny: kwiatek i porada: żarówka z zestawu OpenMoji (wybór Anity). Ikona święta trochę mniejsza.
+
+## 0.8.4 – 2026-12-28
+- Ikona święta (kalendarz z sercem) trochę mniejsza.
+
 ## 0.8.3 – 2026-12-28
 - Kwiatek przy imieninach: białe płatki, żółty środek.
 

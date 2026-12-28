@@ -88,3 +88,4 @@ Rysunki punktów akupresury i baniek wykonano własnoręcznie w kodzie (js/akupr
 
 ## Ikony
 Ikony: Lucide (lucide.dev), licencja ISC – kalendarz z sercem, prezent, żarówka, kropla.
+Kwiatek i żarówka: OpenMoji (openmoji.org), licencja CC BY-SA 4.0.

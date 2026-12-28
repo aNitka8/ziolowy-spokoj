@@ -1,19 +1,19 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.8.3';
+  Z.ver = '0.8.5';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);
 
   /* ładne ikony liniowe (turkus + złoty akcent) */
   const svg = (d, extra) => `<svg viewBox="0 0 48 48" fill="none" stroke="#1c6f7a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}${extra || ''}</svg>`;
-  /* ikony Lucide (ISC, lucide.dev) – profesjonalny zestaw; turkusowa kreska + kolorowe wypełnienie */
+  /* ikony: Lucide (ISC) – kreska turkusowa; kwiatek i żarówka: OpenMoji (CC BY-SA 4.0, openmoji.org) */
   const lu = (d, fill) => `<svg viewBox="0 0 24 24" fill="none" stroke="#1c6f7a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${fill ? d.replace('<path', '<path fill="' + fill + '"') : d}</svg>`;
   const LU = {
     swieto: lu('<path d="M12.127 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5.125"/><path d="M14.62 17.8A2.25 2.25 0 1 1 18 14.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z" fill="#ff9fb0"/><path d="M16 2v3"/><path d="M3 9h18"/><path d="M8 2v3"/>'),
-    kwiat: lu('<path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5" fill="#ffffff"/><circle cx="12" cy="12" r="3" fill="#ffc933"/>'),
-    pomysl: lu('<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>', '#ffd54a'),
+    kwiat: "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 72 72\"><path fill=\"#fcea2b\" d=\"M53.199 26.128a1 1 0 0 1 0-1.182l.78-1.066a5.286 5.286 0 0 0-4.836-8.376l-1.313.143a1.01 1.01 0 0 1-1.023-.59l-.533-1.209a5.286 5.286 0 0 0-9.672 0l-.533 1.21a1.01 1.01 0 0 1-1.023.59l-1.313-.144a5.286 5.286 0 0 0-4.836 8.376l.78 1.066a1 1 0 0 1 0 1.182l-.78 1.066a5.285 5.285 0 0 0 4.837 8.376l1.313-.143a1 1 0 0 1 1.023.59l.533 1.208q.203.45.484.854q.065.093.133.182q.256.349.567.65q.028.03.056.057a5.1 5.1 0 0 0 1.738 1.068c.594.224 1.223.34 1.858.342a5.22 5.22 0 0 0 4.836-3.153l.533-1.208a1 1 0 0 1 1.023-.59l1.313.142a5.286 5.286 0 0 0 4.837-8.376z\"/><path fill=\"#5c9e31\" d=\"M10.079 28.398c-.151 2.092-.178 7.231 2.687 10.738s7.906 4.508 9.985 4.774c.15-2.092.178-7.232-2.687-10.738c-2.875-3.517-7.908-4.508-9.985-4.774\"/><path fill=\"#f1b31c\" d=\"M41.438 21.537a4 4 0 1 0 0 8a4 4 0 0 0 0-8\"/><g fill=\"none\" stroke=\"#000\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><circle cx=\"41.438\" cy=\"25.537\" r=\"5\"/><path d=\"M20.837 32.54C24.829 37.424 23.642 45 23.642 45s-7.66-.347-11.653-5.233s-2.805-12.462-2.805-12.462s7.66.347 11.653 5.233M32.01 41.09c-3.437 3.548-7.675 10.246-5.828 20.735m21.007-48.382l.533 1.21l1.313-.144a6.285 6.285 0 0 1 5.75 9.961l-.78 1.066l.78 1.066a6.285 6.285 0 0 1-5.75 9.961l-1.313-.143l-.533 1.21a6.285 6.285 0 0 1-11.5 0l-.533-1.21l-1.313.143a6.285 6.285 0 0 1-5.751-9.96l.78-1.067l-.78-1.066a6.285 6.285 0 0 1 5.75-9.96l1.314.142l.533-1.209a6.285 6.285 0 0 1 11.5 0\"/></g></svg>",
+    pomysl: "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 72 72\"><path fill=\"#d0cfce\" d=\"M35.71 64.65c4.779 0 7.509-2.244 8.156-5.151h-16.31c.647 2.907 3.376 5.151 8.155 5.151z\"/><path fill=\"#fcea2b\" d=\"M45.203 10.655s-12.23-3.457-18.2 1.269s-6.401 15.6-6.401 15.6c.585 2.213 4.226 8.493 4.226 8.493c.54.911 2.253 7.481 3.249 11.36h15.92c.866-2.845 4.35-13.15 4.805-14.21c.584-1.363 1.58-4.016 2.083-5.017c1.21-2.409 1.166-4.533.538-7.027c-1.358-5.385-2.474-6.723-6.221-10.47z\"/><path fill=\"#fff\" d=\"M35.71 7.202c-8.532 0-16.5 6.752-16.5 15.28c0 1.079-.264 4.491 1.217 4.491c0 0 2.393-7.825 8.362-12.55s15.52-3.725 15.52-3.725c-.664-2.045-5.55-3.499-8.596-3.499z\"/><g fill=\"none\" stroke=\"#000\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path stroke-width=\"2\" d=\"M52.55 23.75c0 3.985-1.785 5.908-3.754 10.5c-.503 1.172-4.211 13.38-4.211 13.38h-17.17s-2.981-11.67-3.546-12.62c-2.37-3.998-4.419-6.91-4.419-11.26C19.45 14.609 26.86 7.2 36 7.2s16.55 7.41 16.55 16.55M36 47.22V35.28m5.97 0H30.03\"/><path stroke-width=\"1.696\" d=\"M44.16 58.79c0 3.24-3.651 5.867-8.155 5.867S27.85 62.03 27.85 58.79z\"/><path stroke-width=\"1.965\" d=\"m27.99 54.98l16.02-3.47\"/><path stroke-width=\"2\" d=\"m38.2 56.07l5.78-1.18M28.02 51.6l5.78-1.18\"/></g></svg>",
     kropla: lu('<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7"/>', '#9fd8f5')
   };
   const IC = {
@@ -75,7 +75,7 @@
     return `<section class="hero"><h1 class="motto">W zdrowym ciele zdrowy <span class="mw">ruch</span> <span class="mr">!</span></h1><p>Zioła, mieszanki, dobre nawyki</p></section>
       ${dzisCard()}
       <a class="today" href="#/kalendarz"><b><i class="mini">${IC.kalendarz}</i> ${mo.m}</b><span>${esc(mo.robimy.split('. ')[0])}.</span></a>
-      <div class="today alt"><b><i class="mini">${/wod/i.test(dayTip[0]) ? LU.kropla : LU.pomysl}</i> ${esc(dayTip[0])}</b><span>${esc(dayTip[1])}</span></div>
+      <div class="today alt"><b><i class="mini ${/wod/i.test(dayTip[0]) ? "" : "om"}">${/wod/i.test(dayTip[0]) ? LU.kropla : LU.pomysl}</i> ${esc(dayTip[0])}</b><span>${esc(dayTip[1])}</span></div>
       <div class="grid g3">${parts.map(p => `<a class="tile" href="${p[0]}"><span class="ti">${IC[p[1]]}</span><b>${p[2]}</b><small>${p[3]}</small></a>`).join('')}</div>
       ${installCard()}${noteBox()}`;
   }
@@ -333,9 +333,9 @@
   function dzisCard() {
     const t = Z.dzis(new Date());
     const dt = t.date.toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' });
-    return `<details class="dzis"><summary><small>${esc(dt.charAt(0).toUpperCase() + dt.slice(1))}</small>${t.names.length ? `<span><i class="mini">${LU.swieto}</i> ${esc(t.names[0])}</span>` : ''}<em>więcej ▾</em></summary>
-      ${t.names.length > 1 ? `<p><i class="mini">${LU.swieto}</i> ${t.names.slice(1, 3).map(esc).join(' · ')}</p>` : ''}
-      ${t.saints ? `<p><i class="mini">${LU.kwiat}</i> <b>Imieniny:</b> ${esc(t.saints)}</p>` : ''}
+    return `<details class="dzis"><summary><small>${esc(dt.charAt(0).toUpperCase() + dt.slice(1))}</small>${t.names.length ? `<span><i class="mini sm">${LU.swieto}</i> ${esc(t.names[0])}</span>` : ''}<em>więcej ▾</em></summary>
+      ${t.names.length > 1 ? `<p><i class="mini sm">${LU.swieto}</i> ${t.names.slice(1, 3).map(esc).join(' · ')}</p>` : ''}
+      ${t.saints ? `<p><i class="mini om">${LU.kwiat}</i> <b>Imieniny:</b> ${esc(t.saints)}</p>` : ''}
       <p class="dzis-p">„${esc(t.proverb)}”</p></details>`;
   }
 
