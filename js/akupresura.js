@@ -4,7 +4,7 @@
   const Z = window.ZS = window.ZS || {};
   const SK = '#f7e8db', LN = '#1c6f7a';
   /* części ciała: ['l', ścieżka, grubość] = gruba linia z zaokrąglonymi końcami (palec, ręka, noga); ['f', ścieżka] = wypełniony kształt */
-  const body = parts => parts.map(p => p[0] === 'l' ? `<path d="${p[1]}" fill="none" stroke="${LN}" stroke-width="${p[2] + 5}" stroke-linecap="round" stroke-linejoin="round"/>` : `<path d="${p[1]}" fill="${LN}" stroke="${LN}" stroke-width="5" stroke-linejoin="round"/>`).join('')
+  const body = (parts, t) => (t = t || 5, parts).map(p => p[0] === 'l' ? `<path d="${p[1]}" fill="none" stroke="${LN}" stroke-width="${p[2] + t}" stroke-linecap="round" stroke-linejoin="round"/>` : `<path d="${p[1]}" fill="${LN}" stroke="${LN}" stroke-width="${t}" stroke-linejoin="round"/>`).join('')
     + parts.map(p => p[0] === 'l' ? `<path d="${p[1]}" fill="none" stroke="${SK}" stroke-width="${p[2]}" stroke-linecap="round" stroke-linejoin="round"/>` : `<path d="${p[1]}" fill="${SK}"/>`).join('');
   const thin = s => `<g fill="none" stroke="#b9987f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${s}</g>`;
   const dash = s => `<g fill="none" stroke="#1c6f7a" stroke-width="1.3" stroke-dasharray="5 4" opacity=".6">${s}</g>`;
@@ -47,11 +47,14 @@
   const toesS = [['l', 'M112 72 V42', 24], ['l', 'M93 66 V34', 15], ['l', 'M78 68 V38', 14], ['l', 'M65 74 V48', 13], ['l', 'M54 82 V60', 12]];
   R.stopa_podeszwa = body([['f', 'M138 208 C150 160 142 120 130 92 L122 68 H62 C58 100 52 130 50 160 C48 192 58 208 80 214 C104 220 128 216 138 208Z'], ...toesS]) + thin('<path d="M68 90 Q100 104 130 92"/><path d="M60 150 C80 128 112 128 136 150"/><path d="M103 44 V72M86 40 V68M71 44 V72M59 50 V78"/>');
   CAP.stopa_podeszwa = 'Podeszwa prawej stopy (palce do góry, duży palec po prawej)';
+
+  const bar = (y, n, w, t) => `<rect x="14" y="${y}" width="${w}" height="26" rx="13" fill="#f7e8db" stroke="#1c6f7a" stroke-width="2"/>${[...Array(n)].map((_, i) => i ? `<path d="M${14 + i * (w / n)} ${y + 4} V${y + 22}" stroke="#b9987f" stroke-width="1.5"/>` : '').join('')}<text x="${w + 26}" y="${y + 17}" font-size="12" font-weight="700" fill="#0b4f58" font-family="Segoe UI,Arial">${t}</text>`;
+  Z.fingerSvg = `<svg class="acusvg" viewBox="0 0 260 150" role="img" aria-label="Miara w palcach">${bar(10, 1, 36, '1 palec (kciuk) ≈ 1 cun')}${bar(48, 2, 72, '2 palce ≈ 1,5 cun')}${bar(86, 3, 108, '3 palce ≈ 2 cun')}${bar(122, 4, 144, '4 palce ≈ 3 cun')}</svg>`;
   Z.regions = R; Z.regionCap = CAP;
   Z.draw = { body, thin, dash, txt, ell, SK, LN };
 
   /* rysunek punktu: region + znaczniki. pts = [[x,y,'etykieta',dx,dy], ...] */
-  Z.acuSvg = (region, pts) => `<svg class="acusvg" viewBox="0 0 200 220" role="img" aria-label="Rysunek poglądowy położenia punktu">${R[region]}${pts.map(p => {
+  Z.acuSvg = (region, pts, meas) => `<svg class="acusvg" viewBox="0 0 200 220" role="img" aria-label="Rysunek poglądowy położenia punktu">${R[region]}${(meas || []).map(m => `<g><path d="M${m[0]} ${m[1]} L${m[2]} ${m[3]}" stroke="#1c6f7a" stroke-width="2" stroke-dasharray="6 4"/><circle cx="${m[0]}" cy="${m[1]}" r="3" fill="#1c6f7a"/><rect x="${(m[0] + m[2]) / 2 - m[4].length * 3.1 - 6}" y="${(m[1] + m[3]) / 2 - 8}" width="${m[4].length * 6.2 + 12}" height="16" rx="8" fill="#e6f2f3" stroke="#1c6f7a" stroke-width="1.2"/><text x="${(m[0] + m[2]) / 2}" y="${(m[1] + m[3]) / 2 + 3.5}" font-size="9.5" font-weight="700" fill="#0b4f58" text-anchor="middle" font-family="Segoe UI,Arial">${m[4]}</text></g>`).join('')}${pts.map(p => {
     const dx = p[3] != null ? p[3] : (p[0] < 100 ? -34 : 34), dy = p[4] != null ? p[4] : -22;
     const lx = Math.max(24, Math.min(176, p[0] + dx)), ly = Math.max(14, Math.min(206, p[1] + dy));
     const w = p[2] ? p[2].length * 6.4 + 12 : 0;
@@ -64,14 +67,14 @@
       where: 'Na grzbiecie dłoni, w mięsistym miejscu między kciukiem a palcem wskazującym. Gdy zbliżysz kciuk do wskazującego, powstaje „górka”. Punkt jest na jej szczycie, bliżej kości palca wskazującego.',
       use: 'Ból głowy, ból zęba, napięcie karku, stres, katar.', how: 'Ucisk kciukiem drugiej ręki, 30–60 sekund, mocno, ale bez ostrego bólu. Obie dłonie.',
       warn: 'NIE w ciąży (może pobudzać skurcze).' },
-    { id: 'PC6', n: 'Neiguan', pl: 'Wewnętrzna brama', reg: 'przedramie', pts: [[101, 94, 'PC6', 44, -20]], grp: 'Dłoń i ręka',
+    { id: 'PC6', n: 'Neiguan', pl: 'Wewnętrzna brama', reg: 'przedramie', meas: [[80,146,80,94,'3 palce']], pts: [[101, 94, 'PC6', 44, -20]], grp: 'Dłoń i ręka',
       where: 'Na wewnętrznej stronie przedramienia, trzy palce (wskazujący, środkowy, serdeczny razem) nad fałdem nadgarstka, pośrodku między dwoma wyraźnymi ścięgnami.',
       use: 'Mdłości, choroba lokomocyjna, kołatania serca z niepokoju, bezsenność, napięcie.', how: 'Ucisk kciukiem 1–2 minuty, powoli, z oddychaniem. Obie ręce. Najlepiej zbadany punkt, szczególnie przy mdłościach.',
       warn: 'Kołatania, które nie mijają – do lekarza.' },
     { id: 'HT7', n: 'Shenmen', pl: 'Brama ducha', reg: 'przedramie', pts: [[122, 146, 'HT7', 40, 22]], grp: 'Dłoń i ręka',
       where: 'Na fałdzie nadgarstka od strony małego palca, w małym zagłębieniu obok kości (kostki grochowatej) po stronie kciuka.',
       use: 'Gorszy sen, niepokój, drażliwość, kołatania serca ze stresu, napięcie.', how: 'Delikatny ucisk lub kółka kciukiem, 1–2 minuty, wieczorem. Obie ręce.', warn: '' },
-    { id: 'LU7', n: 'Lieque', pl: 'Przerwany szereg', reg: 'przedramie', pts: [[78, 111, 'LU7', -40, -10]], grp: 'Dłoń i ręka',
+    { id: 'LU7', n: 'Lieque', pl: 'Przerwany szereg', reg: 'przedramie', meas: [[60,146,60,111,'2 palce']], pts: [[78, 111, 'LU7', -40, -10]], grp: 'Dłoń i ręka',
       where: 'Na zewnętrznej (kciukowej) stronie przedramienia, ok. dwóch palców nad fałdem nadgarstka, w rowku tuż przy kości.',
       use: 'Sztywność karku, kaszel, początek przeziębienia, ból głowy.', how: 'Ucisk kciukiem lub kółka, 30–60 sekund. Obie ręce.', warn: '' },
     { id: 'PC8', n: 'Laogong', pl: 'Pałac pracy', reg: 'dlon_wnetrze', pts: [[104, 158, 'PC8', 40, -34]], grp: 'Dłoń i ręka',
@@ -113,19 +116,19 @@
     { id: 'CV12', n: 'Zhongwan', pl: 'Środek żołądka', reg: 'brzuch', pts: [[100, 112, 'CV12', 50, -16]], grp: 'Brzuch i klatka', ciaza: true,
       where: 'Pośrodku brzucha, w połowie drogi między końcem mostka a pępkiem.',
       use: 'Niestrawność, wzdęcia, ciężkość po jedzeniu, zgaga.', how: 'Delikatne kółka dłonią lub palcami zgodnie z ruchem wskazówek zegara, 1–2 minuty, nie po obfitym posiłku.', warn: 'W ciąży nie uciskać brzucha.' },
-    { id: 'ST25', n: 'Tianshu', pl: 'Oś nieba', reg: 'brzuch', pts: [[84, 140, 'ST25', -44, 34], [116, 140, '']], grp: 'Brzuch i klatka', ciaza: true,
+    { id: 'ST25', n: 'Tianshu', pl: 'Oś nieba', reg: 'brzuch', meas: [[60,140,84,140,'2 palce']], pts: [[84, 140, 'ST25', -44, 34], [116, 140, '']], grp: 'Brzuch i klatka', ciaza: true,
       where: 'Dwa palce w bok od pępka, po obu stronach.',
       use: 'Zaparcia, biegunka, wzdęcia.', how: 'Delikatne kółka palcami, 1–2 minuty, po obu stronach.', warn: 'W ciąży nie uciskać brzucha. Ból brzucha z gorączką – lekarz.' },
-    { id: 'CV6', n: 'Qihai', pl: 'Morze energii', reg: 'brzuch', pts: [[100, 152, 'CV6', 50, 26]], grp: 'Brzuch i klatka', ciaza: true,
+    { id: 'CV6', n: 'Qihai', pl: 'Morze energii', reg: 'brzuch', meas: [[70,140,70,152,'2 palce']], pts: [[100, 152, 'CV6', 50, 26]], grp: 'Brzuch i klatka', ciaza: true,
       where: 'Pośrodku brzucha, ok. dwóch palców poniżej pępka.',
       use: 'Zmęczenie, osłabienie, uczucie zimna w brzuchu.', how: 'Ciepła dłoń z kółkami, 1–2 minuty.', warn: 'W ciąży nie uciskać brzucha.' },
-    { id: 'ST36', n: 'Zusanli', pl: 'Trzy mile nogi', reg: 'noga_przod', pts: [[104, 84, 'ST36', 48, 22]], grp: 'Noga i stopa',
+    { id: 'ST36', n: 'Zusanli', pl: 'Trzy mile nogi', reg: 'noga_przod', meas: [[60,49,60,84,'4 palce']], pts: [[104, 84, 'ST36', 48, 22]], grp: 'Noga i stopa',
       where: 'Cztery palce poniżej dolnego brzegu rzepki, ok. jeden palec na zewnątrz od ostrej krawędzi piszczeli (kość goleni).',
       use: 'Energia, trawienie, odporność, zmęczone nogi.', how: 'Ucisk kciukiem 1–2 minuty, mocno. Obie nogi.', warn: '' },
     { id: 'GB34', n: 'Yanglingquan', pl: 'Źródło na wzgórzu', reg: 'noga_bok', pts: [[98, 106, 'GB34', 40, 30]], grp: 'Noga i stopa',
       where: 'Na zewnętrznej stronie nogi, w zagłębieniu przed i poniżej wyczuwalnej kostki pod kolanem (główki kości strzałkowej).',
       use: 'Napięte mięśnie, bóle nóg i stawów, napięcie, wzdęcia.', how: 'Ucisk kciukiem lub kółka, 1 minuta.', warn: '' },
-    { id: 'SP6', n: 'Sanyinjiao', pl: 'Spotkanie trzech yin', reg: 'noga_wewn', pts: [[111, 136, 'SP6', 44, -30]], grp: 'Noga i stopa', ciaza: true,
+    { id: 'SP6', n: 'Sanyinjiao', pl: 'Spotkanie trzech yin', reg: 'noga_wewn', meas: [[150,170,150,136,'4 palce']], pts: [[111, 136, 'SP6', 44, -30]], grp: 'Noga i stopa', ciaza: true,
       where: 'Na wewnętrznej stronie nogi, cztery palce nad kostką przyśrodkową (wewnętrzną), tuż za tylnym brzegiem piszczeli.',
       use: 'Menopauza, bolesne miesiączki, gorszy sen, trawienie, zimne stopy.', how: 'Ucisk kciukiem 1–2 minuty, obie nogi, wieczorem.', warn: 'NIE w ciąży (może pobudzać skurcze).' },
     { id: 'KI3', n: 'Taixi', pl: 'Wielki strumień', reg: 'noga_wewn', pts: [[86, 172, 'KI3', -34, 30]], grp: 'Noga i stopa',
@@ -136,7 +139,37 @@
       use: 'Stres, drażliwość, napięcie, ból głowy; tradycyjnie także przy uderzeniach gorąca.', how: 'Ucisk kciukiem w rowku, 1 minuta, obie stopy.', warn: '' },
     { id: 'KI1', n: 'Yongquan', pl: 'Tryskające źródło', reg: 'stopa_podeszwa', pts: [[95, 102, 'KI1', 48, 28]], grp: 'Noga i stopa',
       where: 'Na podeszwie, w przedniej jednej trzeciej stopy, pośrodku. Gdy zwiniesz palce, powstaje tam dołek.',
-      use: 'Gorszy sen, zimne stopy, niepokój, zawroty.', how: 'Masaż kciukiem lub piłeczką pod stopą, 1–2 minuty, wieczorem.', warn: '' }
+      use: 'Gorszy sen, zimne stopy, niepokój, zawroty.', how: 'Masaż kciukiem lub piłeczką pod stopą, 1–2 minuty, wieczorem.', warn: '' },
+    { id: 'PC7', n: 'Daling', pl: 'Wielki kopiec', reg: 'przedramie', meas: [[101, 168, 101, 146, 'fałd']], pts: [[101, 146, 'PC7', -44, 30]], grp: 'Dłoń i ręka',
+      where: 'Pośrodku fałdu nadgarstka po wewnętrznej stronie, między dwoma ścięgnami (tak jak PC6, tylko na samym fałdzie).',
+      use: 'Niepokój, napięcie, zmęczone i obolałe nadgarstki (praca przy komputerze, telefon).', how: 'Ucisk kciukiem lub kółka, 1 minuta. Obie ręce.', warn: 'Drętwienie palców, które nie mija – do lekarza.' },
+    { id: 'TE3', n: 'Zhongzhu', pl: 'Środkowa wysepka', reg: 'dlon_grzbiet', pts: [[126, 146, 'TE3', 30, 34]], grp: 'Dłoń i ręka',
+      where: 'Na grzbiecie dłoni, w rowku między kością palca serdecznego a małego, tuż za stawami (kostkami) palców.',
+      use: 'Napięcie karku i barków, ból głowy z boku, szumy w uszach z napięcia.', how: 'Ucisk kciukiem, 30–60 sekund. Obie dłonie.', warn: '' },
+    { id: 'ST7', n: 'Xiaguan', pl: 'Dolna brama', reg: 'twarz', pts: [[62, 120, 'ST7', -20, -46], [138, 120, '']], grp: 'Głowa i twarz',
+      where: 'Przed uchem, w zagłębieniu poniżej kości policzkowej. Wyczujesz je, otwierając i zamykając usta.',
+      use: 'Zaciskanie szczęk, ból stawu skroniowo-żuchwowego, ból zęba, napięcie twarzy.', how: 'Delikatne kółka dwoma palcami po obu stronach, usta lekko otwarte, 1 minuta.', warn: 'Przy silnym bólu szczęki lub jej blokowaniu – stomatolog.' },
+    { id: 'EXHN1', n: 'Sishencong', pl: 'Czterej strażnicy', reg: 'glowa_gora', pts: [[100, 96, 'EX-HN1', 52, -48], [100, 136, ''], [80, 116, ''], [120, 116, '']], grp: 'Głowa i twarz',
+      where: 'Cztery punkty wokół czubka głowy (GV20): przed, za, z lewej i z prawej, każdy ok. 1,5 cm (szerokość kciuka) od środka.',
+      use: 'Koncentracja, bezsenność, ból głowy, zmęczenie psychiczne.', how: 'Delikatne stukanie lub kółka opuszkami palców, 1 minuta.', warn: '' },
+    { id: 'EXHN22', n: 'Anmian', pl: 'Spokojny sen', reg: 'kark_plecy', pts: [[58, 92, 'Anmian', -2, 46], [142, 92, '']], grp: 'Głowa i twarz',
+      where: 'Za uchem, w zagłębieniu poniżej wyrostka kostnego (guzka za uchem), mniej więcej w połowie drogi do GB20.',
+      use: 'Bezsenność, niepokój wieczorem, napięcie głowy.', how: 'Delikatne kółka kciukiem, 1–2 minuty, wieczorem. Obie strony.', warn: '' },
+    { id: 'GV14', n: 'Dazhui', pl: 'Wielki kręg', reg: 'kark_plecy', pts: [[100, 142, 'GV14', 52, 30]], grp: 'Kark i plecy',
+      where: 'Pośrodku karku, w zagłębieniu tuż pod największym wyrostkiem kręgu (wystaje, gdy schylisz głowę).',
+      use: 'Sztywny kark, początek przeziębienia, uczucie ciężkości głowy.', how: 'Ciepła dłoń lub lekkie kółka palcem, 1 minuta. Nie uciskaj mocno kręgosłupa.', warn: 'Nie uciskać mocno.' },
+    { id: 'BL32', n: 'Ciliao', pl: 'Drugi otwór', reg: 'plecy', pts: [[84, 190, 'BL32', -44, -24], [116, 190, '']], grp: 'Kark i plecy', ciaza: true,
+      where: 'Na krzyżu, w zagłębieniach kości krzyżowej (nad pośladkami), ok. 2 palce w bok od linii środkowej.',
+      use: 'Ból krzyża, bolesne miesiączki, napięcie dolnej części pleców.', how: 'Kółka kciukami lub pięściami, 1–2 minuty, albo ciepły okład.', warn: 'NIE w ciąży.' },
+    { id: 'CV4', n: 'Guanyuan', pl: 'Brama źródła', reg: 'brzuch', meas: [[64, 140, 64, 164, '3 palce']], pts: [[100, 164, 'CV4', 52, 20]], grp: 'Brzuch i klatka', ciaza: true,
+      where: 'Pośrodku brzucha, cztery palce (3 cun) poniżej pępka.',
+      use: 'Zmęczenie, uczucie zimna, bolesne miesiączki, tradycyjnie wsparcie w menopauzie.', how: 'Ciepła dłoń i wolne kółka, 1–2 minuty. Nie po jedzeniu.', warn: 'W ciąży nie uciskać brzucha.' },
+    { id: 'SP9', n: 'Yinlingquan', pl: 'Źródło na wzgórzu', reg: 'noga_wewn', pts: [[114, 26, 'SP9', 42, 24]], grp: 'Noga i stopa',
+      where: 'Na wewnętrznej stronie nogi, w zagłębieniu pod kolanem, pod wypukłym brzegiem kości piszczelowej.',
+      use: 'Obrzęki i ciężkie nogi, wzdęcia, uczucie ciężkości.', how: 'Ucisk kciukiem pod kością, w górę, 1 minuta. Obie nogi.', warn: 'Nie przy żylakach, zakrzepicy i bólu łydki.' },
+    { id: 'ST40', n: 'Fenglong', pl: 'Obfity kopiec', reg: 'noga_przod', meas: [[166, 49, 166, 150, 'środek']], pts: [[108, 150, 'ST40', -40, -28]], grp: 'Noga i stopa',
+      where: 'Na zewnątrz goleni, w połowie drogi między dołem a kostką, dwa palce na zewnątrz od ostrej krawędzi piszczeli.',
+      use: 'Ciężkie nogi, uczucie „flegmy” i zalegającego śluzu, kaszel, ciężkość po jedzeniu.', how: 'Ucisk kciukiem, 1–2 minuty, mocno. Obie nogi.', warn: 'W ciąży ostrożnie.' }
   ];
 
   Z.acuSets = [
@@ -149,7 +182,12 @@
     ['💆 Na kark i ramiona', ['GB20', 'GB21', 'LI4', 'LU7']],
     ['🔙 Na plecy i krzyż', ['BL23', 'GV4', 'BL40', 'GB34']],
     ['🤧 Na katar i zatoki', ['LI20', 'LI4', 'EXHN3', 'BL2', 'LU7']],
-    ['🦶 Na zimne i ciężkie nogi', ['KI1', 'ST36', 'SP6', 'KI3', 'BL40']]
+    ['🦶 Na zimne i ciężkie nogi', ['KI1', 'ST36', 'SP6', 'KI3', 'BL40', 'SP9', 'ST40']],
+    ['💻 Dla pracujących przy komputerze', ['PC7', 'TE3', 'BL2', 'GB20', 'GB21', 'EXHN5']],
+    ['😬 Na zaciskanie szczęk', ['ST7', 'LI4', 'GB20', 'EXHN5']],
+    ['🌙 Wieczorne wyciszenie', ['EXHN22', 'EXHN1', 'HT7', 'PC7', 'KI1']],
+    ['🩸 Na bolesne miesiączki i dół brzucha', ['SP6', 'CV4', 'BL32', 'LR3']],
+    ['🧠 Na skupienie', ['EXHN1', 'GV20', 'LI4', 'GV14']]
   ];
 
   Z.acuIntro = 'Akupunktura to metoda z Chin, w której wkłuwa się cienkie igły w określone punkty ciała. Wykonuje ją tylko wykwalifikowany specjalista (lekarz po kursie akupunktury), jednorazowymi, sterylnymi igłami. W domu zajmujemy się bezpieczną wersją bez igieł: akupresurą, czyli naciskaniem punktów palcami. Nie zastępuje ona leczenia. Najlepiej zbadano ucisk punktu PC6 przy mdłościach. Przy pozostałych dolegliwościach to tradycyjna metoda relaksacji i ulgi, a efekt jest często odczuwalny, choć nie zawsze udowodniony w badaniach.';

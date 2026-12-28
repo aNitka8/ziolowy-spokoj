@@ -1,7 +1,7 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.4.0';
+  Z.ver = '0.5.0';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);
@@ -304,7 +304,7 @@
   const acuById = id => Z.acu.find(p => p.id === id);
   function acuCard(p, noId) {
     return `<details class="card acu"${noId ? '' : ` id="a-${p.id}"`}><summary><span class="acuthumb">${Z.acuSvg(p.reg, p.pts.map(x => [x[0], x[1], '']))}</span><span class="hname"><span class="hn">${esc(p.pl)}</span><span class="hl">${esc(p.id.replace('EXHN', 'EX-HN'))} · ${esc(p.n)}${p.ciaza ? ' · ⚠️ ciąża' : ''}</span></span></summary>
-      <figure class="hpic">${Z.acuSvg(p.reg, p.pts)}<figcaption>${esc(Z.regionCap[p.reg])}. Rysunek poglądowy: kieruj się opisem i własnym ciałem.</figcaption></figure>
+      <figure class="hpic">${Z.acuSvg(p.reg, p.pts, p.meas)}<figcaption>${esc(Z.regionCap[p.reg])}. Rysunek poglądowy: kieruj się opisem i własnym ciałem.</figcaption></figure>
       <p><b>📍 Gdzie:</b> ${esc(p.where)}</p><p><b>🎯 Na co:</b> ${esc(p.use)}</p><p><b>👆 Jak:</b> ${esc(p.how)}</p>
       ${p.warn ? `<div class="warn">⚠️ ${esc(p.warn)}</div>` : ''}<p>${favBtn('a:' + p.id)}</p></details>`;
   }
@@ -312,7 +312,7 @@
     const groups = [...new Set(Z.acu.map(p => p.grp))];
     return `<h2>👆 Akupresura</h2>
       <div class="card"><p>${esc(Z.acuIntro)}</p></div>
-      <h3>🧭 Jak to robić</h3>${cards(Z.acuHow)}
+      <h3>🧭 Jak to robić</h3>${cards(Z.acuHow)}<figure class="hpic">${Z.fingerSvg}<figcaption>Mierz palcami własnej dłoni (dłoń każdego jest inna).</figcaption></figure>
       <h3>✅ Zestawy na dolegliwości</h3><p class="muted">Kliknij zestaw, żeby zobaczyć punkty.</p>
       ${Z.acuSets.map(st => `<details class="card"><summary><span class="hn">${st[0]}</span></summary>${st[1].map(id => acuCard(acuById(id), true)).join('')}<p class="muted">Każdy punkt 30–60 sekund, 1–2 razy dziennie.</p></details>`).join('')}
       <h3>📍 Wszystkie punkty (${Z.acu.length})</h3>

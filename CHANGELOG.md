@@ -1,4 +1,8 @@
 # Historia zmian
+## 0.5.0 – 2026-12-28
+- Akupresura: 35 punktów (10 nowych: PC7, TE3, ST7, EX-HN1, Anmian, GV14, BL32, CV4, SP9, ST40), 5 nowych zestawów (komputer, szczęki, wieczór, miesiączki, skupienie).
+- Rysunki: linie z miarą w palcach („3 palce”, „4 palce”) od punktu orientacyjnego, schemat miary palcami.
+
 ## v0.4.0 (2026-12-28)
 - Zdjęcia ziół (77 z 83) z Wikimedia Commons, z autorami i licencją pod zdjęciem (CREDITS.md).
 - Nowy kafelek „Akupresura”: 25 punktów z czytelnymi rysunkami (gdzie, na co, jak, ostrzeżenia, ciąża), 10 zestawów na dolegliwości, zasady i przeciwwskazania.
