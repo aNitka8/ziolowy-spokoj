@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.11.0 – 2026-12-28
+- Nowy kafelek „Na co mi to pomoże?”: wpisujesz dolegliwość, apka pokazuje zioła, mieszanki i punkty akupresury.
+
 ## 0.10.3 – 2026-12-28
 - Porady: nowa kolejność kafelków (zioła i parzenie, ciekawostki zielarskie, duety, potem reszta).
 

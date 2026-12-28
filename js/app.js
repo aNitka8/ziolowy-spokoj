@@ -1,7 +1,7 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.10.3';
+  Z.ver = '0.11.0';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);
@@ -26,6 +26,7 @@
     store: lu('<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m10 20l-1.25-2.5L6 18m4-14L8.75 6.5L6 6m8 14l1.25-2.5L18 18M14 4l1.25 2.5L18 6"/><path d="m17 21l-3-6h-4m7-12l-3 6l1.5 3M2 12h6.5L10 9m10 1l-1.5 2l1.5 2"/><path d="M22 12h-6.5L14 15M4 10l1.5 2L4 14m3 7l3-6l-1.5-3M7 3l3 6h4"/></g>'),
     parzenie: lu('<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 2v2m4-2v2m2 4a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1M6 2v2"/>'),
     ciekawostki: lu('<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4m2-2h-4"/><circle cx="4" cy="20" r="2"/></g>'),
+    pomoc: lu('<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m21 21l-4.34-4.34"/><circle cx="11" cy="11" r="8"/></g>'),
     etykiety: lu('<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></g>'),
     maka: lu('<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2 22L16 8M3.47 12.53L5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94m4-4L9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94m4-4L13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4"/><path d="M11.47 17.47L13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0m4-4L17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0m4-4L21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0"/></g>')
   };
@@ -81,7 +82,8 @@
       ['#/przypomnienia', 'przypomnienia', 'Przypomnienia', 'Napar, ćwiczenia, spacer w telefonie'],
       ['#/uwaga', 'uwaga', 'Uwaga!', 'Czego z czym nie łączyć'],
       ['#/labels', 'etykiety', 'Czytam etykiety', 'Znaczki, kody, dodatki'],
-      ['#/flour', 'maka', 'Zamiast mąki', 'Dla osób bez glutenu']
+      ['#/flour', 'maka', 'Zamiast mąki', 'Dla osób bez glutenu'],
+      ['#/pomoc', 'pomoc', 'Na co mi to pomoże?', 'Wpisz dolegliwość']
     ];
     const mine = [
     ];
@@ -425,7 +427,7 @@
       <h3>❓ Pytania</h3>${cards(Z.cupFaq)}${noteBox()}`;
   }
 
-  const routes = { '': [vStart, null, 'home'], ziola: [vHerbs, bindHerbs, 'ziola'], mieszanki: [vMixes, bindMixes, 'mieszanki'], uwaga: [vWarn, bindWarn, 'uwaga'], menopauza: [vMeno, null, 'menopauza'], ruch: [vMove, bindMove, 'ruch'], parzenie: [vParzenie, null, 'home'], ciekawostki: [vCiekawostki, null, 'home'], porady: [vTips, () => ZALD.symptomBox(document.getElementById('ald-sym')), 'home'], ulubione: [vFav, null, 'home'], apteczka: [vPantry, bindPantry, 'home'], przypomnienia: [vRem, bindRem, 'home'], kalendarz: [vCal, null, 'home'], sanepid: [vGis, null, 'home'], akupresura: [vAcu, null, 'home'], banki: [vCup, null, 'home'], 'banki-nie': [vCup, null, 'home'] };
+  const routes = { '': [vStart, null, 'home'], ziola: [vHerbs, bindHerbs, 'ziola'], mieszanki: [vMixes, bindMixes, 'mieszanki'], uwaga: [vWarn, bindWarn, 'uwaga'], menopauza: [vMeno, null, 'menopauza'], ruch: [vMove, bindMove, 'ruch'], pomoc: [Z.pomoc.view, Z.pomoc.bind, 'home'], parzenie: [vParzenie, null, 'home'], ciekawostki: [vCiekawostki, null, 'home'], porady: [vTips, () => ZALD.symptomBox(document.getElementById('ald-sym')), 'home'], ulubione: [vFav, null, 'home'], apteczka: [vPantry, bindPantry, 'home'], przypomnienia: [vRem, bindRem, 'home'], kalendarz: [vCal, null, 'home'], sanepid: [vGis, null, 'home'], akupresura: [vAcu, null, 'home'], banki: [vCup, null, 'home'], 'banki-nie': [vCup, null, 'home'] };
   const backTips = '<a class="btn ghost block lnk" href="#/porady">‹ Porady</a>';
   Object.keys(ZALD.routes).forEach(k => { routes[k] = [() => '<div id="ald"></div>' + (['labels', 'signs', 'plu', 'eggs', 'health', 'flour'].includes(k) ? '' : backTips), () => ZALD.routes[k](location.hash.replace(/^#\/?/, '').split('/')), 'home']; });
   function render() {
