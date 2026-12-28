@@ -1,7 +1,7 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.9.0';
+  Z.ver = '0.9.1';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);
@@ -343,14 +343,14 @@
   /* OSTRZEŻENIA SANEPIDU (GIS) */
   function alertBanner() {
     const f = Z.alerts.fresh(); if (!f.length) return '';
-    return `<a class="gisbar" href="#/sanepid"><span class="gisx">!</span><span class="gist"><b>Sanepid: ${f.length} ${f.length === 1 ? 'nowe ostrzeżenie' : 'nowe ostrzeżenia'} o ziołach i suplementach</b><small>${esc(Z.alerts.date(f[0].date))}: ${esc(Z.alerts.short(f[0].title).slice(0, 90))}…</small></span><span class="gisg">›</span></a>`;
+    return `<a class="gisbar" href="#/sanepid"><span class="gisx">!</span><span class="gist"><b>Sanepid: ${f.length} ${f.length === 1 ? 'nowe ostrzeżenie' : (f.length % 10 >= 2 && f.length % 10 <= 4 && (f.length < 12 || f.length > 14) ? 'nowe ostrzeżenia' : 'nowych ostrzeżeń')}</b><small>${esc(Z.alerts.date(f[0].date))}: ${esc(Z.alerts.short(f[0].title).slice(0, 90))}…</small></span><span class="gisg">›</span></a>`;
   }
   function vGis() {
     const A = Z.alerts, fresh = A.fresh(), rel = A.relevant();
     const row = x => `<a class="gisrow${fresh.indexOf(x) >= 0 ? ' new' : ''}" href="${esc(x.url)}" target="_blank" rel="noopener"><small>${fresh.indexOf(x) >= 0 ? 'NOWE · ' : ''}${esc(A.date(x.date))}</small><span>${esc(A.short(x.title))}</span></a>`;
     const html = `<h2>Ostrzeżenia sanepidu</h2>
-      <p class="muted">Pokazuję ostrzeżenia Głównego Inspektoratu Sanitarnego, które dotyczą ziół, herbat, suplementów i podobnych produktów. ${A.checked ? 'Sprawdzone: ' + esc(A.date(A.checked)) + '.' + (A.stale() ? ' Lista może być nieaktualna.' : '') : ''}</p>
-      ${rel.length ? rel.slice(0, 8).map(row).join('') : '<div class="card flat"><p>Teraz nie ma ostrzeżeń o ziołach i suplementach. 🌿</p></div>'}
+      <p class="muted">Ostrzeżenia Głównego Inspektoratu Sanitarnego o żywności i suplementach. ${A.checked ? 'Sprawdzone: ' + esc(A.date(A.checked)) + '.' + (A.stale() ? ' Lista może być nieaktualna.' : '') : ''}</p>
+      ${rel.length ? rel.slice(0, 8).map(row).join('') : '<div class="card flat"><p>Teraz nie ma ostrzeżeń.</p></div>'}
       <p><a class="btn" href="https://www.gov.pl/web/gis/ostrzezenia" target="_blank" rel="noopener">Wszystkie ostrzeżenia GIS</a></p>${noteBox()}`;
     A.read();
     return html;

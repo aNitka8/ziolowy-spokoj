@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.9.1 – 2026-12-28
+- Ostrzeżenia sanepidu: pokazujemy wszystkie (nie tylko o ziołach), jak w Aldonie.
+
 ## 0.9.0 – 2026-12-28
 - Ostrzeżenia sanepidu (GIS) jak w Aldonie, ale tylko o ziołach, herbatach i suplementach: mały biały pasek z pulsującym czerwonym wykrzyknikiem na starcie i strona #/sanepid. Automat GitHub Actions odświeża gis.json 2 razy dziennie.
 
