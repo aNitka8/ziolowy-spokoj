@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.10.1 – 2026-12-28
+- Ramka „Coś Ci dolega?” w Poradach mniejsza (mniejsze litery i odstępy).
+
 ## 0.10.0 – 2026-12-28
 - Z Aldony: w Poradach wiedza o jedzeniu (gdzie najwięcej witamin, ile dziennie, duety, gotowanie, cukrzyca, indeks glikemiczny, przechowywanie, „Coś Ci dolega?”); nowe kafelki Czytam etykiety i Zamiast mąki. Ogólnie dla wszystkich, z uwagami dla osób bez glutenu.
 

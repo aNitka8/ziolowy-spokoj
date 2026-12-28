@@ -179,3 +179,10 @@ h4{margin:1rem 0 .3rem;color:var(--tur2)}
 .gi ul{list-style:none;padding:0}.gi li{display:flex;justify-content:space-between;padding:.3rem 0;border-bottom:1px solid var(--line)}
 .gi.low{border-left:6px solid #5c9e31}.gi.mid{border-left:6px solid #f2b705}.gi.high{border-left:6px solid #d64545}
 .src{font-size:.85rem}.fact{font-size:1.05rem}.small{font-size:.85rem}
+/* v0.10.1: mniejsza ramka „Coś Ci dolega?” */
+#ald-sym .kcard{padding:.5rem .7rem;margin:.5rem 0}
+#ald-sym .kcard h2{font-size:.98rem;margin:0 0 .25rem}
+#ald-sym .kcard p{font-size:.78rem;line-height:1.35;margin:.25rem 0}
+#ald-sym .kcard .inp{padding:.4rem .6rem;font-size:.88rem;margin:.3rem 0}
+#ald-sym .canrow summary{font-size:.85rem;padding:.25rem 0;font-weight:600}
+#ald-sym .canrow p{font-size:.8rem;margin:0 0 .35rem .3rem}
