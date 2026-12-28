@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.7.3 – 2026-12-28
+- „ruch!” w kolorze koralowym.
+
 ## 0.7.2 – 2026-12-28
 - Motto: „ruch!” złotym kolorem z wykrzyknikiem.
 
