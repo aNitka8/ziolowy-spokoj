@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.9.9 – 2026-12-28
+- Nagłówek "Niezłe Ziółko" też szary (grafit).
+
 ## 0.9.8 – 2026-12-28
 - Start: tło z mottem szare (grafit) jak ikona.
 
