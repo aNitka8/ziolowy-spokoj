@@ -1,10 +1,22 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.1.1';
+  Z.ver = '0.2.0';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);
+
+  /* ładne ikony liniowe (turkus + złoty akcent) */
+  const svg = (d, extra) => `<svg viewBox="0 0 48 48" fill="none" stroke="#1c6f7a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}${extra || ''}</svg>`;
+  const IC = {
+    home: svg('<path d="M7 23L24 8l17 15"/><path d="M11 21v19h26V21"/><path d="M20 40V28h8v12"/>'),
+    ziola: svg('<path d="M24 43V18"/><path d="M24 30c-9 0-14-6-14-14 9 0 14 6 14 14z"/><path d="M24 23c8 0 13-5 13-13-8 0-13 5-13 13z"/><path d="M24 38c-6 0-9-4-9-9 6 0 9 4 9 9z"/>', '<circle cx="37" cy="36" r="3" fill="#f2b705" stroke="none"/>'),
+    mieszanki: svg('<path d="M9 21h27v7a13.5 13.5 0 0 1-27 0z"/><path d="M36 23h2.5a5 5 0 0 1 0 10H35"/><path d="M17 6c-3 3 3 4 0 8M24 6c-3 3 3 4 0 8M31 6c-3 3 3 4 0 8"/>', '<path d="M18 31c4-1 6-4 6-8-4 1-6 4-6 8z" fill="#f2b705" stroke="none"/>'),
+    uwaga: svg('<path d="M24 6L44 41H4z"/><path d="M24 19v10"/>', '<circle cx="24" cy="35" r="1.8" fill="#f2b705" stroke="#f2b705"/>'),
+    menopauza: svg('<circle cx="33" cy="24" r="6.5"/><circle cx="27" cy="33" r="6.5"/><circle cx="17" cy="29.5" r="6.5"/><circle cx="17" cy="18.5" r="6.5"/><circle cx="27" cy="15" r="6.5"/>', '<circle cx="24" cy="24" r="4.5" fill="#f2b705" stroke="none"/>'),
+    ruch: svg('<path d="M14 24h20"/><path d="M9 17v14M14 13v22M34 13v22M39 17v14"/>', '<circle cx="24" cy="8" r="0" />'),
+    porady: svg('<path d="M24 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z"/><path d="M19 39h10M21 44h6"/>', '<path d="M24 14v8M20 18h8" stroke="#f2b705"/>')
+  };
   const noteBox = () => `<p class="disc">⚕️ ${esc(Z.disclaimer)}</p>`;
 
   function herbCard(h, open) {
@@ -17,15 +29,15 @@
   /* START */
   function vStart() {
     const parts = [
-      ['#/ziola', '🌿', 'Zioła', 'Na co pomagają i jak je stosować'],
-      ['#/mieszanki', '🍵', 'Mieszanki', 'Gotowe przepisy na herbaty'],
-      ['#/uwaga', '⚠️', 'Uwaga!', 'Czego z czym nie łączyć'],
-      ['#/menopauza', '🌸', 'Menopauza', 'Objawy, zioła i porady'],
-      ['#/ruch', '🏃‍♀️', 'Ruch po 50', 'Sarkopenia i ćwiczenia'],
-      ['#/porady', '💡', 'Porady', 'Parzenie, przechowywanie, dieta']
+      ['#/ziola', 'ziola', 'Zioła', 'Na co pomagają i jak je stosować'],
+      ['#/mieszanki', 'mieszanki', 'Mieszanki', 'Gotowe przepisy na herbaty'],
+      ['#/uwaga', 'uwaga', 'Uwaga!', 'Czego z czym nie łączyć'],
+      ['#/menopauza', 'menopauza', 'Menopauza', 'Objawy, zioła i porady'],
+      ['#/ruch', 'ruch', 'Ruch po 50', 'Sarkopenia i ćwiczenia'],
+      ['#/porady', 'porady', 'Porady', 'Parzenie, ciekawostki, słowniczek']
     ];
     return `<section class="hero"><h1>Ziołowy Spokój</h1><p>Zioła, mieszanki, ostrzeżenia, menopauza i ruch po 50. – w jednym miejscu.</p></section>
-      <div class="grid">${parts.map(p => `<a class="tile" href="${p[0]}"><span class="ti">${p[1]}</span><b>${p[2]}</b><small>${p[3]}</small></a>`).join('')}</div>
+      <div class="grid">${parts.map(p => `<a class="tile" href="${p[0]}"><span class="ti">${IC[p[1]]}</span><b>${p[2]}</b><small>${p[3]}</small></a>`).join('')}</div>
       ${noteBox()}`;
   }
 
@@ -35,11 +47,12 @@
     return `<h2>🌿 Zioła</h2>
       <input class="inp" id="q" type="search" placeholder="Szukaj ziela lub dolegliwości…" value="${esc(fq)}">
       <div class="chips" id="chips"><button data-g="" class="${fg ? '' : 'on'}">Wszystkie</button>${Z.goals.map(g => `<button data-g="${g[0]}" class="${fg === g[0] ? 'on' : ''}">${g[1]}</button>`).join('')}</div>
-      <div id="hl"></div>${noteBox()}`;
+      <p class="muted">Pokazuję: <b id="cnt"></b></p><div id="hl"></div>${noteBox()}`;
   }
   function fillHerbs() {
     const q = fq.trim().toLowerCase();
-    const list = Z.herbs.filter(h => (!fg || h.g.includes(fg)) && (!q || (h.n + ' ' + h.lat + ' ' + h.na).toLowerCase().includes(q)));
+    const list = [...Z.herbs].sort((x, y) => x.n.localeCompare(y.n, 'pl')).filter(h => (!fg || h.g.includes(fg)) && (!q || (h.n + ' ' + h.lat + ' ' + h.na).toLowerCase().includes(q)));
+    document.getElementById('cnt').textContent = list.length + ' z ' + Z.herbs.length;
     document.getElementById('hl').innerHTML = list.length ? list.map(h => herbCard(h)).join('') : '<p class="muted">Nic nie znaleziono.</p>';
   }
   function bindHerbs() {
@@ -54,14 +67,27 @@
   }
 
   /* MIESZANKI */
+  let mg = '';
   function vMixes() {
     return `<h2>🍵 Mieszanki ziołowe</h2><p class="muted">Części to np. łyżeczki. Wymieszaj ziele w słoiku i parz po 1 łyżeczce na szklankę.</p>
-      ${Z.mixes.map(m => `<details class="card"><summary><span class="hn">${m.ico} ${esc(m.n)}</span></summary>
+      <div class="chips" id="mchips"><button data-g="" class="${mg ? '' : 'on'}">Wszystkie (${Z.mixes.length})</button>${Z.goals.filter(g => Z.mixes.some(m => m.g === g[0])).map(g => `<button data-g="${g[0]}" class="${mg === g[0] ? 'on' : ''}">${g[1]}</button>`).join('')}</div>
+      <div id="ml"></div>${noteBox()}`;
+  }
+  function fillMixes() {
+    document.getElementById('ml').innerHTML = Z.mixes.filter(m => !mg || m.g === mg).map(m => `<details class="card"><summary><span class="hn">${m.ico} ${esc(m.n)}</span></summary>
         <p>${esc(m.for)}</p>
-        <ul class="parts">${m.parts.map(p => `<li><b>${p[1]}</b> ${p[1] === 1 ? 'część' : (p[1] < 5 ? 'części' : 'części')} – ${esc(p[0])}</li>`).join('')}</ul>
+        <ul class="parts">${m.parts.map(p => `<li><b>${p[1]}</b> ${p[1] === 1 ? 'część' : 'części'} – ${esc(p[0])}</li>`).join('')}</ul>
         <p><b>Jak:</b> ${esc(m.how)}</p><div class="warn"><b>⚠️ Uwaga:</b> ${esc(m.warn)}</div>
-        <p class="links">Zioła: ${m.herbs.map(id => `<a href="#/ziola/${id}">${esc(herb(id).n.split(' (')[0])}</a>`).join(', ')}</p></details>`).join('')}
-      ${noteBox()}`;
+        <p class="links">Zioła: ${m.herbs.map(id => herb(id) ? `<a href="#/ziola/${id}">${esc(herb(id).n.split(' (')[0])}</a>` : '').join(', ')}</p></details>`).join('');
+  }
+  function bindMixes() {
+    document.getElementById('mchips').onclick = e => {
+      const b = e.target.closest('button'); if (!b) return;
+      mg = b.dataset.g;
+      [...document.querySelectorAll('#mchips button')].forEach(x => x.classList.toggle('on', x.dataset.g === mg));
+      fillMixes();
+    };
+    fillMixes();
   }
 
   /* UWAGA */
@@ -89,14 +115,24 @@
   }
 
   /* MENOPAUZA */
+  const li = arr => `<ul class="pills">${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  const cards = arr => arr.map(h => `<div class="card flat"><b>${esc(h[0])}</b><p>${esc(h[1])}</p></div>`).join('');
+  const acc = (t, inner) => `<details class="card sec"><summary><span class="hn">${t}</span></summary>${inner}</details>`;
   function vMeno() {
     const m = Z.menopause;
     return `<h2>🌸 Menopauza</h2><p>${esc(m.intro)}</p>
-      <h3>Objawy, które mogą się pojawić</h3><ul class="pills">${m.symptoms.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
-      <h3>Co pomaga</h3>${m.helps.map(h => `<div class="card flat"><b>${esc(h[0])}</b><p>${esc(h[1])}</p></div>`).join('')}
-      <h3>Zioła w menopauzie</h3>${m.herbs.map(id => herbCard(herb(id))).join('')}
-      <p><a class="btn" href="#/mieszanki">🍵 Mieszanka na uderzenia gorąca</a></p>
-      <h3>Z lekarzem</h3><div class="alarm soft"><ul>${m.doctor.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>${noteBox()}`;
+      ${acc('📅 Etapy: przed, w trakcie i po', cards(Z.menoPhases))}
+      ${acc('🌡️ Objawy, które mogą się pojawić', li(m.symptoms))}
+      ${acc('🌿 Co na jaki objaw (zioła i nawyki)', Z.menoMap.map(r => `<div class="card flat"><b>${esc(r[0])}</b><p class="links">Zioła: ${r[1].map(id => herb(id) ? `<a href="#/ziola/${id}">${esc(herb(id).n.split(' (')[0])}</a>` : '').join(', ')}</p><p>💡 ${esc(r[2])}</p></div>`).join(''))}
+      ${acc('✅ Co pomaga na co dzień', cards(m.helps))}
+      ${acc('🥗 Jedzenie w menopauzie', cards(Z.menoFood) + '<h3>Przykładowy dzień</h3>' + cards(Z.menoDay))}
+      ${acc('💊 Suplementy (z rozsądkiem)', cards(Z.menoSupp))}
+      ${acc('🌱 Zioła w menopauzie', m.herbs.map(id => herbCard(herb(id))).join(''))}
+      <p><a class="btn" href="#/mieszanki">🍵 Mieszanki ziołowe</a></p>
+      ${acc('🧐 Mity i fakty', cards(Z.menoMyths))}
+      ${acc('🩺 Badania warte zrobienia', `<ul class="plain">${Z.menoTests.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`)}
+      <h3>Z lekarzem</h3><div class="alarm soft"><ul>${m.doctor.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>
+      <p><a class="btn" href="#/ruch">🏃‍♀️ Ruch w menopauzie</a></p>${noteBox()}`;
   }
 
   /* RUCH */
@@ -123,11 +159,14 @@
 
   /* PORADY */
   function vTips() {
-    return `<h2>💡 Porady</h2>${Z.tips.map(t => `<div class="card flat"><b>${esc(t[0])}</b><p>${esc(t[1])}</p></div>`).join('')}
+    const all = [...Z.tips, ...Z.tips2];
+    return `<h2>💡 Porady</h2>${cards(all)}
+      <h2>✨ Ciekawostki</h2>${cards(Z.trivia)}
+      <h2>📖 Słowniczek</h2>${Z.glossary.map(g => `<div class="card flat"><b>${esc(g[0])}</b><p>${esc(g[1])}</p></div>`).join('')}
       <p class="muted">Ziołowy Spokój v${Z.ver}</p>${noteBox()}`;
   }
 
-  const routes = { '': [vStart, null, 'home'], ziola: [vHerbs, bindHerbs, 'ziola'], mieszanki: [vMixes, null, 'mieszanki'], uwaga: [vWarn, bindWarn, 'uwaga'], menopauza: [vMeno, null, 'menopauza'], ruch: [vMove, bindMove, 'ruch'], porady: [vTips, null, 'home'] };
+  const routes = { '': [vStart, null, 'home'], ziola: [vHerbs, bindHerbs, 'ziola'], mieszanki: [vMixes, bindMixes, 'mieszanki'], uwaga: [vWarn, bindWarn, 'uwaga'], menopauza: [vMeno, null, 'menopauza'], ruch: [vMove, bindMove, 'ruch'], porady: [vTips, null, 'home'] };
   function render() {
     const parts = location.hash.replace(/^#\/?/, '').split('/');
     const r = routes[parts[0]] || routes[''];
@@ -140,6 +179,7 @@
       if (el) { el.open = true; el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -70); }
     } else window.scrollTo(0, 0);
   }
+  document.querySelectorAll('#tabs a').forEach(a => { const k = a.dataset.t === 'home' ? 'home' : a.dataset.t; a.querySelector('span').innerHTML = IC[k]; });
   window.addEventListener('hashchange', render);
   render();
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
