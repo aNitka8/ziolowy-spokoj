@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.12.9 – 2026-12-28
+- Napis „Zioła, mieszanki, dobre nawyki” w kolorze białym.
+
 ## 0.12.8 – 2026-12-28
 - „Stworzone dla Beatki” tuż za napisem „Zioła, mieszanki, dobre nawyki” (bez dużej przerwy).
 

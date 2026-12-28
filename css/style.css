@@ -211,3 +211,5 @@ h4{margin:1rem 0 .3rem;color:var(--tur2)}
 .hero p .beat{font-size:clamp(.62rem,3vw,1.05rem);margin-left:0}
 /* v0.12.8: napis Beatki tuż za napisem */
 .hero p{justify-content:flex-start;gap:.6rem}
+/* v0.12.9: napis pod mottem biały */
+.hero p{color:#fff}
