@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.12.2 – 2026-12-28
+- Ikona „Domowe sposoby”: serce zielone.
+
 ## 0.12.1 – 2026-12-28
 - Kafelek „Domowe sposoby”: napis wyśrodkowany, kolor oliwkowa zieleń.
 
