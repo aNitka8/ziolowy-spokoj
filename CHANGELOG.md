@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.12.13 – 2026-12-28
+- „Stworzone dla Beatki” większe, nadal obok napisu „Zioła, mieszanki, dobre nawyki”.
+
 ## 0.12.12 – 2026-12-28
 - Nagłówek: „ziołowe sposoby” w pośredniej zieleni (#a8e063).
 

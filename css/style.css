@@ -217,3 +217,7 @@ h4{margin:1rem 0 .3rem;color:var(--tur2)}
 .logo .h4{color:#7fc45a}
 /* v0.12.12: „ziołowe sposoby” w pośredniej zieleni */
 .logo .h4{color:#a8e063}
+/* v0.12.13: większy napis „Stworzone dla Beatki” obok motta */
+.hero{padding-left:.8rem;padding-right:.8rem}
+.hero p{font-size:clamp(.55rem,2.65vw,.9rem);gap:.4rem}
+.hero p .beat{font-size:clamp(.8rem,3.9vw,1.4rem)}
