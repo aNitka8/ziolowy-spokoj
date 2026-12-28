@@ -1,7 +1,7 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.7.4';
+  Z.ver = '0.7.5';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);
@@ -64,7 +64,7 @@
     ];
     const mo = Z.calendar[new Date().getMonth()];
     const dayTip = [...Z.tips, ...Z.tips2, ...Z.trivia][Math.floor(Date.now() / 864e5) % (Z.tips.length + Z.tips2.length + Z.trivia.length)];
-    return `<section class="hero"><h1 class="motto">W zdrowym ciele zdrowy ruch <span class="mr">!</span></h1><p>Zioła, mieszanki, dobre nawyki</p></section>
+    return `<section class="hero"><h1 class="motto">W zdrowym ciele zdrowy <span class="mw">ruch</span> <span class="mr">!</span></h1><p>Zioła, mieszanki, dobre nawyki</p></section>
       ${dzisCard()}
       <a class="today" href="#/kalendarz"><b><i class="mini">${IC.kalendarz}</i> ${mo.m}</b><span>${esc(mo.robimy.split('. ')[0])}.</span></a>
       <div class="today alt"><b>💡 ${esc(dayTip[0])}</b><span>${esc(dayTip[1])}</span></div>

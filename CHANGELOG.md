@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.7.5 – 2026-12-28
+- Motto: „ruch” białe (wybór Anity), wykrzyknik koralowy.
+
 ## 0.7.4 – 2026-12-28
 - Motto: „ruch” w kolorze reszty, wykrzyknik odsunięty i koralowy.
 
