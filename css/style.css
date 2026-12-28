@@ -213,3 +213,5 @@ h4{margin:1rem 0 .3rem;color:var(--tur2)}
 .hero p{justify-content:flex-start;gap:.6rem}
 /* v0.12.9: napis pod mottem biały */
 .hero p{color:#fff}
+/* v0.12.11: „ziołowe sposoby” w nagłówku na zielono */
+.logo .h4{color:#7fc45a}
