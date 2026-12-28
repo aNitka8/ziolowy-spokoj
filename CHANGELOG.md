@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.9.11 – 2026-12-28
+- Kolory apki dopasowane do grafitu (zamiast turkusu): ikony, data, karty, dolny pasek.
+
 ## 0.9.10 – 2026-12-28
 - Tło pod kafelkami: ciepły kremowo-szary (wariant 4).
 
