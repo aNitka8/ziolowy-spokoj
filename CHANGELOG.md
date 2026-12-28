@@ -1,4 +1,9 @@
 # Historia zmian
+## v0.3.0 (2026-12-28)
+- Ulubione: gwiazdka przy ziołach i mieszankach (zapis w telefonie).
+- Moja apteczka: zaznaczasz zioła z domu, apka pokazuje mieszanki, które zrobisz, i czego brakuje.
+- Przypomnienia: wybór (napar, siła, spacer, równowaga, woda, suplementy, przerwa) + plik .ics do kalendarza w telefonie.
+- Kalendarz ziół: co zbierać i robić w każdym miesiącu; ekran startowy pokazuje bieżący miesiąc i poradę dnia.
 ## v0.2.0 (2026-12-28)
 - 83 zioła (było 29), 26 mieszanek (było 9), filtry mieszanek, zioła A–Z z licznikiem.
 - Menopauza rozbudowana: etapy, zioła i nawyki wg objawu, jedzenie i przykładowy dzień, suplementy, mity i fakty, badania.

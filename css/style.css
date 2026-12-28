@@ -68,3 +68,13 @@ details[open] summary::after{content:"▴"}
 .tabs a.on{color:var(--tur);background:#eaf4f5}
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
 .plain{padding-left:1.2rem}.plain li{margin:.4rem 0}.card.sec{padding:.6rem 1rem}.card.sec>.card{box-shadow:none}
+
+.today{display:block;text-decoration:none;color:var(--text);background:#fff7dc;border:1.5px solid #f0dc9a;border-radius:14px;padding:.7rem 1rem;margin:0 0 .7rem}
+.today b{display:block;color:var(--tur2)}.today span{font-size:.92rem;color:var(--muted)}
+.today.alt{background:#eaf4f5;border-color:#cfe4e6}
+.favbtn{border:1.5px solid var(--gold);background:#fff;color:#7a5b00;border-radius:999px;padding:.35rem .9rem;font-size:.9rem;cursor:pointer}
+.favbtn.on{background:var(--gold);color:#3d2e00;font-weight:700}
+.rem{padding:.6rem .9rem}.remh{display:flex;gap:.5rem;align-items:center}.remh input{width:1.2rem;height:1.2rem}
+.remr{display:flex;justify-content:space-between;align-items:center;margin-top:.3rem;color:var(--muted);font-size:.9rem}
+.remr input{border:1.5px solid var(--line);border-radius:10px;padding:.3rem .5rem;font-size:1rem}
+.btn{border:0;cursor:pointer;font-size:1rem}

@@ -1,7 +1,7 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.2.0';
+  Z.ver = '0.3.0';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);
@@ -15,15 +15,28 @@
     uwaga: svg('<path d="M24 6L44 41H4z"/><path d="M24 19v10"/>', '<circle cx="24" cy="35" r="1.8" fill="#f2b705" stroke="#f2b705"/>'),
     menopauza: svg('<circle cx="33" cy="24" r="6.5"/><circle cx="27" cy="33" r="6.5"/><circle cx="17" cy="29.5" r="6.5"/><circle cx="17" cy="18.5" r="6.5"/><circle cx="27" cy="15" r="6.5"/>', '<circle cx="24" cy="24" r="4.5" fill="#f2b705" stroke="none"/>'),
     ruch: svg('<path d="M14 24h20"/><path d="M9 17v14M14 13v22M34 13v22M39 17v14"/>', '<circle cx="24" cy="8" r="0" />'),
+    ulubione: svg('<path d="M24 41S6 30 6 17.5a9 9 0 0 1 18-2 9 9 0 0 1 18 2C42 30 24 41 24 41z"/>', '<circle cx="24" cy="21" r="2.6" fill="#f2b705" stroke="none"/>'),
+    apteczka: svg('<path d="M16 8h16M14 13h20v26a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3z"/><path d="M14 20h20"/>', '<path d="M24 36c-5-1-7-5-6-9 5 0 7 4 6 9z" fill="#f2b705" stroke="none"/>'),
+    przypomnienia: svg('<path d="M24 6a11 11 0 0 0-11 11v8l-4 6h30l-4-6v-8A11 11 0 0 0 24 6z"/><path d="M20 37a4 4 0 0 0 8 0"/>', '<circle cx="35" cy="11" r="3.5" fill="#f2b705" stroke="none"/>'),
+    kalendarz: svg('<rect x="7" y="11" width="34" height="30" rx="4"/><path d="M7 20h34M16 7v8M32 7v8"/>', '<circle cx="24" cy="30" r="3.5" fill="#f2b705" stroke="none"/>'),
     porady: svg('<path d="M24 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z"/><path d="M19 39h10M21 44h6"/>', '<path d="M24 14v8M20 18h8" stroke="#f2b705"/>')
   };
+
+  /* zapis w telefonie (localStorage) */
+  const ls = {
+    get: (k, d) => { try { const v = JSON.parse(localStorage.getItem('zs-' + k)); return v == null ? d : v; } catch (e) { return d; } },
+    set: (k, v) => { try { localStorage.setItem('zs-' + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  const mixKey = m => 'm:' + m.n;
+  const isFav = k => ls.get('fav', []).includes(k);
+  const favBtn = k => `<button class="favbtn${isFav(k) ? ' on' : ''}" data-fav="${esc(k)}">${isFav(k) ? '★ W ulubionych' : '☆ Dodaj do ulubionych'}</button>`;
   const noteBox = () => `<p class="disc">⚕️ ${esc(Z.disclaimer)}</p>`;
 
   function herbCard(h, open) {
     const cs = Object.keys(h.c || {});
     const warn = cs.length || h.u ? `<div class="warn"><b>⚠️ Z czym uważać</b><ul>${cs.map(k => `<li><b>${esc(Z.tags[k].split(' (')[0])}:</b> ${esc(h.c[k])}</li>`).join('')}${h.u ? `<li>${esc(h.u)}</li>` : ''}</ul></div>` : '';
     return `<details class="card herb" id="h-${h.id}"${open ? ' open' : ''}><summary><span class="hn">${esc(h.n)}</span><span class="hl">${esc(h.lat)}</span></summary>
-      <p><b>Na co:</b> ${esc(h.na)}</p><p><b>Jak stosować:</b> ${esc(h.jak)}</p>${warn}</details>`;
+      <p><b>Na co:</b> ${esc(h.na)}</p><p><b>Jak stosować:</b> ${esc(h.jak)}</p>${warn}<p>${favBtn('h:' + h.id)}</p></details>`;
   }
 
   /* START */
@@ -36,8 +49,19 @@
       ['#/ruch', 'ruch', 'Ruch po 50', 'Sarkopenia i ćwiczenia'],
       ['#/porady', 'porady', 'Porady', 'Parzenie, ciekawostki, słowniczek']
     ];
+    const mine = [
+      ['#/ulubione', 'ulubione', 'Ulubione', 'Zioła i mieszanki z gwiazdką'],
+      ['#/apteczka', 'apteczka', 'Moja apteczka', 'Co mam w domu i co z tego zrobię'],
+      ['#/przypomnienia', 'przypomnienia', 'Przypomnienia', 'Napar, ćwiczenia, spacer w telefonie'],
+      ['#/kalendarz', 'kalendarz', 'Kalendarz ziół', 'Co i kiedy zbierać']
+    ];
+    const mo = Z.calendar[new Date().getMonth()];
+    const dayTip = [...Z.tips, ...Z.tips2, ...Z.trivia][Math.floor(Date.now() / 864e5) % (Z.tips.length + Z.tips2.length + Z.trivia.length)];
     return `<section class="hero"><h1>Ziołowy Spokój</h1><p>Zioła, mieszanki, ostrzeżenia, menopauza i ruch po 50. – w jednym miejscu.</p></section>
+      <a class="today" href="#/kalendarz"><b>📅 ${mo.m}</b><span>${esc(mo.robimy.split('. ')[0])}.</span></a>
+      <div class="today alt"><b>💡 ${esc(dayTip[0])}</b><span>${esc(dayTip[1])}</span></div>
       <div class="grid">${parts.map(p => `<a class="tile" href="${p[0]}"><span class="ti">${IC[p[1]]}</span><b>${p[2]}</b><small>${p[3]}</small></a>`).join('')}</div>
+      <h3>Dla mnie</h3><div class="grid">${mine.map(p => `<a class="tile" href="${p[0]}"><span class="ti">${IC[p[1]]}</span><b>${p[2]}</b><small>${p[3]}</small></a>`).join('')}</div>
       ${noteBox()}`;
   }
 
@@ -73,12 +97,15 @@
       <div class="chips" id="mchips"><button data-g="" class="${mg ? '' : 'on'}">Wszystkie (${Z.mixes.length})</button>${Z.goals.filter(g => Z.mixes.some(m => m.g === g[0])).map(g => `<button data-g="${g[0]}" class="${mg === g[0] ? 'on' : ''}">${g[1]}</button>`).join('')}</div>
       <div id="ml"></div>${noteBox()}`;
   }
-  function fillMixes() {
-    document.getElementById('ml').innerHTML = Z.mixes.filter(m => !mg || m.g === mg).map(m => `<details class="card"><summary><span class="hn">${m.ico} ${esc(m.n)}</span></summary>
+  function mixCard(m) {
+    return `<details class="card"><summary><span class="hn">${m.ico} ${esc(m.n)}</span></summary>
         <p>${esc(m.for)}</p>
         <ul class="parts">${m.parts.map(p => `<li><b>${p[1]}</b> ${p[1] === 1 ? 'część' : 'części'} – ${esc(p[0])}</li>`).join('')}</ul>
         <p><b>Jak:</b> ${esc(m.how)}</p><div class="warn"><b>⚠️ Uwaga:</b> ${esc(m.warn)}</div>
-        <p class="links">Zioła: ${m.herbs.map(id => herb(id) ? `<a href="#/ziola/${id}">${esc(herb(id).n.split(' (')[0])}</a>` : '').join(', ')}</p></details>`).join('');
+        <p>${favBtn(mixKey(m))}</p><p class="links">Zioła: ${m.herbs.map(id => herb(id) ? `<a href="#/ziola/${id}">${esc(herb(id).n.split(' (')[0])}</a>` : '').join(', ')}</p></details>`;
+  }
+  function fillMixes() {
+    document.getElementById('ml').innerHTML = Z.mixes.filter(m => !mg || m.g === mg).map(mixCard).join('');
   }
   function bindMixes() {
     document.getElementById('mchips').onclick = e => {
@@ -166,7 +193,105 @@
       <p class="muted">Ziołowy Spokój v${Z.ver}</p>${noteBox()}`;
   }
 
-  const routes = { '': [vStart, null, 'home'], ziola: [vHerbs, bindHerbs, 'ziola'], mieszanki: [vMixes, bindMixes, 'mieszanki'], uwaga: [vWarn, bindWarn, 'uwaga'], menopauza: [vMeno, null, 'menopauza'], ruch: [vMove, bindMove, 'ruch'], porady: [vTips, null, 'home'] };
+
+  /* ULUBIONE */
+  function vFav() {
+    const f = ls.get('fav', []);
+    const hs = f.filter(k => k.startsWith('h:')).map(k => herb(k.slice(2))).filter(Boolean);
+    const ms = f.filter(k => k.startsWith('m:')).map(k => Z.mixes.find(m => mixKey(m) === k)).filter(Boolean);
+    return `<h2>⭐ Ulubione</h2>${f.length ? '' : '<p class="muted">Jeszcze nic tu nie ma. W zakładce „Zioła” lub „Mieszanki” rozwiń pozycję i kliknij ☆ „Dodaj do ulubionych”.</p>'}
+      ${hs.length ? '<h3>Zioła</h3>' + hs.map(h => herbCard(h)).join('') : ''}
+      ${ms.length ? '<h3>Mieszanki</h3>' + ms.map(m => mixCard(m)).join('') : ''}${noteBox()}`;
+  }
+
+  /* APTECZKA */
+  let pq = '';
+  function vPantry() {
+    return `<h2>🧺 Moja apteczka</h2><p class="muted">Zaznacz zioła, które masz w domu. Pokażę, jakie mieszanki zrobisz od razu.</p>
+      <input class="inp" id="pq" type="search" placeholder="Szukaj ziela…" value="${esc(pq)}">
+      <div class="card"><div class="checks" id="plist"></div></div>
+      <h3>🍵 Co mogę zrobić</h3><div id="pres"></div>${noteBox()}`;
+  }
+  function fillPantry() {
+    const mine = new Set(ls.get('pantry', []));
+    const q = pq.trim().toLowerCase();
+    document.getElementById('plist').innerHTML = [...Z.herbs].sort((x, y) => x.n.localeCompare(y.n, 'pl')).filter(h => !q || h.n.toLowerCase().includes(q)).map(h => `<label><input type="checkbox" value="${h.id}"${mine.has(h.id) ? ' checked' : ''}> ${esc(h.n)}</label>`).join('');
+    const full = [], part = [];
+    Z.mixes.forEach(m => {
+      const have = m.herbs.filter(id => mine.has(id)), miss = m.herbs.filter(id => !mine.has(id));
+      if (!have.length) return;
+      (miss.length === 0 ? full : part).push({ m, miss });
+    });
+    part.sort((x, y) => x.miss.length - y.miss.length);
+    const res = document.getElementById('pres');
+    if (!mine.size) { res.innerHTML = '<p class="muted">Zaznacz zioła powyżej.</p>'; return; }
+    res.innerHTML = (full.length ? '<p><b>✅ Mogę zrobić od razu:</b></p>' + full.map(x => mixCard(x.m)).join('') : '<p class="muted">Żadnej pełnej mieszanki jeszcze nie zrobisz.</p>')
+      + (part.length ? '<p><b>🛒 Brakuje 1–2 ziół:</b></p>' + part.filter(x => x.miss.length <= 2).slice(0, 8).map(x => `<div class="card flat"><b>${esc(x.m.ico + ' ' + x.m.n)}</b><p>Brakuje: ${x.miss.map(id => esc(herb(id).n.split(' (')[0])).join(', ')}</p></div>`).join('') : '');
+  }
+  function bindPantry() {
+    document.getElementById('pq').oninput = e => { pq = e.target.value; fillPantry(); };
+    document.getElementById('plist').onchange = e => {
+      const s = new Set(ls.get('pantry', []));
+      e.target.checked ? s.add(e.target.value) : s.delete(e.target.value);
+      ls.set('pantry', [...s]); fillPantry();
+    };
+    fillPantry();
+  }
+
+  /* PRZYPOMNIENIA */
+  function vRem() {
+    const sel = ls.get('rem', {});
+    return `<h2>⏰ Przypomnienia</h2>
+      <div class="card"><p>Apka sama nie obudzi telefonu, gdy jest zamknięta. Dlatego zrobię Ci plik do <b>kalendarza w telefonie</b>. Kalendarz przypomni Ci o wybranych rzeczach o ustalonej godzinie.</p></div>
+      <p class="muted">Zaznacz, co ma Ci przypominać, i wybierz godzinę.</p>
+      ${Z.reminders.map(r => `<div class="card rem"><label class="remh"><input type="checkbox" data-r="${r.id}"${sel[r.id] ? ' checked' : ''}> <b>${esc(r.t)}</b></label>
+        <div class="remr"><span>${esc(r.days)}</span><input type="time" data-t="${r.id}" value="${(sel[r.id] && sel[r.id].time) || r.time}"></div></div>`).join('')}
+      <p><button class="btn" id="icsbtn">📥 Pobierz do kalendarza</button></p>
+      <div class="card flat"><b>Jak to dodać do telefonu</b><p>Po pobraniu otwórz plik (w powiadomieniach lub w „Pobranych”). Telefon zapyta, czy dodać wydarzenia do kalendarza. Zatwierdź. Od tej pory kalendarz będzie Ci przypominał.</p><p>Aby usunąć, skasuj te wydarzenia w kalendarzu.</p></div>${noteBox()}`;
+  }
+  function bindRem() {
+    const read = () => {
+      const o = {};
+      document.querySelectorAll('[data-r]').forEach(c => { if (c.checked) o[c.dataset.r] = { time: document.querySelector('[data-t="' + c.dataset.r + '"]').value }; });
+      return o;
+    };
+    document.getElementById('app').onchange = e => { if (e.target.dataset.r || e.target.dataset.t) ls.set('rem', read()); };
+    document.getElementById('icsbtn').onclick = () => {
+      const o = read(); ls.set('rem', o);
+      const ids = Object.keys(o);
+      if (!ids.length) { alert('Zaznacz przynajmniej jedno przypomnienie.'); return; }
+      const dtstamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+      const days = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+      const pad = n => String(n).padStart(2, '0');
+      const ev = ids.map(id => {
+        const r = Z.reminders.find(x => x.id === id), tm = o[id].time.split(':');
+        const d = new Date(); d.setDate(d.getDate() + 1);
+        const by = (r.rr.match(/BYDAY=([A-Z,]+)/) || [])[1];
+        if (by) { const set = by.split(','); for (let i = 0; i < 7 && !set.includes(days[d.getDay()]); i++) d.setDate(d.getDate() + 1); }
+        const start = '' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + 'T' + pad(tm[0]) + pad(tm[1]) + '00';
+        return ['BEGIN:VEVENT', 'UID:zs-' + id + '@ziolowy-spokoj', 'DTSTAMP:' + dtstamp, 'DTSTART:' + start, 'DURATION:PT15M', 'RRULE:' + r.rr,
+          'SUMMARY:' + r.t.replace(/^\S+\s/, ''), 'DESCRIPTION:' + r.desc, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + r.t.replace(/^\S+\s/, ''), 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT'].join('\r\n');
+      });
+      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Ziolowy Spokoj//PL', 'CALSCALE:GREGORIAN', ...ev, 'END:VCALENDAR'].join('\r\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+      a.download = 'ziolowy-spokoj-przypomnienia.ics';
+      document.body.appendChild(a); a.click(); a.remove();
+    };
+  }
+
+  /* KALENDARZ ZIÓŁ */
+  function vCal() {
+    const now = new Date().getMonth();
+    return `<h2>📅 Kalendarz ziół</h2><p class="muted">Co i kiedy zbierać oraz robić w ciągu roku. Zbieraj tylko to, co dobrze znasz, z dala od dróg i pól opryskiwanych.</p>
+      ${Z.calendar.map((c, i) => `<details class="card"${i === now ? ' open' : ''}><summary><span class="hn">${i === now ? '👉 ' : ''}${c.m}</span></summary>
+        <p>${esc(c.robimy)}</p>
+        ${c.zbiory.length ? `<p class="links"><b>Zbiory:</b> ${c.zbiory.map(id => herb(id) ? `<a href="#/ziola/${id}">${esc(herb(id).n.split(' (')[0])}</a>` : '').join(', ')}</p>` : ''}
+        <p class="links"><b>Mieszanki na ten czas:</b> ${c.mix.map(esc).join(', ')}</p>
+        <div class="warn">⚠️ ${esc(c.uwaga)}</div></details>`).join('')}${noteBox()}`;
+  }
+
+  const routes = { '': [vStart, null, 'home'], ziola: [vHerbs, bindHerbs, 'ziola'], mieszanki: [vMixes, bindMixes, 'mieszanki'], uwaga: [vWarn, bindWarn, 'uwaga'], menopauza: [vMeno, null, 'menopauza'], ruch: [vMove, bindMove, 'ruch'], porady: [vTips, null, 'home'], ulubione: [vFav, null, 'home'], apteczka: [vPantry, bindPantry, 'home'], przypomnienia: [vRem, bindRem, 'home'], kalendarz: [vCal, null, 'home'] };
   function render() {
     const parts = location.hash.replace(/^#\/?/, '').split('/');
     const r = routes[parts[0]] || routes[''];
@@ -180,6 +305,12 @@
     } else window.scrollTo(0, 0);
   }
   document.querySelectorAll('#tabs a').forEach(a => { const k = a.dataset.t === 'home' ? 'home' : a.dataset.t; a.querySelector('span').innerHTML = IC[k]; });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-fav]'); if (!b) return;
+    const k = b.dataset.fav, f = new Set(ls.get('fav', []));
+    f.has(k) ? f.delete(k) : f.add(k); ls.set('fav', [...f]);
+    const on = f.has(k); b.classList.toggle('on', on); b.textContent = on ? '★ W ulubionych' : '☆ Dodaj do ulubionych';
+  });
   window.addEventListener('hashchange', render);
   render();
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
