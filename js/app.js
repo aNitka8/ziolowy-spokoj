@@ -1,7 +1,7 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.5.6';
+  Z.ver = '0.5.9';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);
@@ -64,7 +64,7 @@
     ];
     const mo = Z.calendar[new Date().getMonth()];
     const dayTip = [...Z.tips, ...Z.tips2, ...Z.trivia][Math.floor(Date.now() / 864e5) % (Z.tips.length + Z.tips2.length + Z.trivia.length)];
-    return `<section class="hero"><div class="hsub">Ziołowy Spokój</div><h1 class="motto">W zdrowym ciele zdrowy duch</h1><p>Zioła, mieszanki, ostrzeżenia, menopauza i ruch po 50. – w jednym miejscu.</p></section>
+    return `<section class="hero"><h1 class="motto">W zdrowym ciele zdrowy duch</h1><p>Zioła, mieszanki, dobre nawyki</p></section>
       ${dzisCard()}
       <a class="today" href="#/kalendarz"><b><i class="mini">${IC.kalendarz}</i> ${mo.m}</b><span>${esc(mo.robimy.split('. ')[0])}.</span></a>
       <div class="today alt"><b>💡 ${esc(dayTip[0])}</b><span>${esc(dayTip[1])}</span></div>
@@ -305,10 +305,10 @@
   function dzisCard() {
     const t = Z.dzis(new Date());
     const dt = t.date.toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' });
-    return `<div class="dzis"><div class="dzis-d"><i class="mini">${IC.kalendarz}</i> <b>${esc(dt.charAt(0).toUpperCase() + dt.slice(1))}</b></div>
-      ${t.names.length ? `<p>🎉 <b>Dziś:</b> ${t.names.slice(0, 3).map(esc).join(' · ')}</p>` : ''}
+    return `<details class="dzis"><summary><small>${esc(dt.charAt(0).toUpperCase() + dt.slice(1))}</small>${t.names.length ? `<span>🎉 ${esc(t.names[0])}</span>` : ''}<em>więcej ▾</em></summary>
+      ${t.names.length > 1 ? `<p>🎉 ${t.names.slice(1, 3).map(esc).join(' · ')}</p>` : ''}
       ${t.saints ? `<p>🎂 <b>Imieniny:</b> ${esc(t.saints)}</p>` : ''}
-      <p class="dzis-p">„${esc(t.proverb)}”</p></div>`;
+      <p class="dzis-p">„${esc(t.proverb)}”</p></details>`;
   }
 
   /* AKUPRESURA */

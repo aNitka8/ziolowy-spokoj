@@ -1,4 +1,9 @@
 # Historia zmian
+## 0.5.9 – 2026-12-28
+- Karta dnia na starcie jest dyskretna (jedna linijka, reszta po kliknięciu „więcej”).
+- Karty „miesiąc” i „pij wodę” zmniejszone.
+- Nad kafelkami: motto „W zdrowym ciele zdrowy duch” + „Zioła, mieszanki, dobre nawyki” (bez napisu Ziołowy Spokój).
+
 ## 0.5.6 – 2026-12-28
 - Nagłówek: Niezłe Ziółko (Ziółko na zielono) + Home PROJEKT · ziołowe sposoby; nad kafelkami motto; na końcu każdej strony „stworzone przez: aNitka ;)”.
 - Nowa ikonka kalendarza.
