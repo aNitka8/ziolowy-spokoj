@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.10.0 – 2026-12-28
+- Z Aldony: w Poradach wiedza o jedzeniu (gdzie najwięcej witamin, ile dziennie, duety, gotowanie, cukrzyca, indeks glikemiczny, przechowywanie, „Coś Ci dolega?”); nowe kafelki Czytam etykiety i Zamiast mąki. Ogólnie dla wszystkich, z uwagami dla osób bez glutenu.
+
 ## 0.9.11 – 2026-12-28
 - Kolory apki dopasowane do grafitu (zamiast turkusu): ikony, data, karty, dolny pasek.
 

@@ -1,7 +1,7 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.9.11';
+  Z.ver = '0.10.0';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);
@@ -15,6 +15,17 @@
     kwiat: "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 72 72\"><path fill=\"#fcea2b\" d=\"M53.199 26.128a1 1 0 0 1 0-1.182l.78-1.066a5.286 5.286 0 0 0-4.836-8.376l-1.313.143a1.01 1.01 0 0 1-1.023-.59l-.533-1.209a5.286 5.286 0 0 0-9.672 0l-.533 1.21a1.01 1.01 0 0 1-1.023.59l-1.313-.144a5.286 5.286 0 0 0-4.836 8.376l.78 1.066a1 1 0 0 1 0 1.182l-.78 1.066a5.285 5.285 0 0 0 4.837 8.376l1.313-.143a1 1 0 0 1 1.023.59l.533 1.208q.203.45.484.854q.065.093.133.182q.256.349.567.65q.028.03.056.057a5.1 5.1 0 0 0 1.738 1.068c.594.224 1.223.34 1.858.342a5.22 5.22 0 0 0 4.836-3.153l.533-1.208a1 1 0 0 1 1.023-.59l1.313.142a5.286 5.286 0 0 0 4.837-8.376z\"/><path fill=\"#5c9e31\" d=\"M10.079 28.398c-.151 2.092-.178 7.231 2.687 10.738s7.906 4.508 9.985 4.774c.15-2.092.178-7.232-2.687-10.738c-2.875-3.517-7.908-4.508-9.985-4.774\"/><path fill=\"#f1b31c\" d=\"M41.438 21.537a4 4 0 1 0 0 8a4 4 0 0 0 0-8\"/><g fill=\"none\" stroke=\"#000\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><circle cx=\"41.438\" cy=\"25.537\" r=\"5\"/><path d=\"M20.837 32.54C24.829 37.424 23.642 45 23.642 45s-7.66-.347-11.653-5.233s-2.805-12.462-2.805-12.462s7.66.347 11.653 5.233M32.01 41.09c-3.437 3.548-7.675 10.246-5.828 20.735m21.007-48.382l.533 1.21l1.313-.144a6.285 6.285 0 0 1 5.75 9.961l-.78 1.066l.78 1.066a6.285 6.285 0 0 1-5.75 9.961l-1.313-.143l-.533 1.21a6.285 6.285 0 0 1-11.5 0l-.533-1.21l-1.313.143a6.285 6.285 0 0 1-5.751-9.96l.78-1.067l-.78-1.066a6.285 6.285 0 0 1 5.75-9.96l1.314.142l.533-1.209a6.285 6.285 0 0 1 11.5 0\"/></g></svg>",
     pomysl: "<svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 72 72\"><path fill=\"#d0cfce\" d=\"M35.71 64.65c4.779 0 7.509-2.244 8.156-5.151h-16.31c.647 2.907 3.376 5.151 8.155 5.151z\"/><path fill=\"#fcea2b\" d=\"M45.203 10.655s-12.23-3.457-18.2 1.269s-6.401 15.6-6.401 15.6c.585 2.213 4.226 8.493 4.226 8.493c.54.911 2.253 7.481 3.249 11.36h15.92c.866-2.845 4.35-13.15 4.805-14.21c.584-1.363 1.58-4.016 2.083-5.017c1.21-2.409 1.166-4.533.538-7.027c-1.358-5.385-2.474-6.723-6.221-10.47z\"/><path fill=\"#fff\" d=\"M35.71 7.202c-8.532 0-16.5 6.752-16.5 15.28c0 1.079-.264 4.491 1.217 4.491c0 0 2.393-7.825 8.362-12.55s15.52-3.725 15.52-3.725c-.664-2.045-5.55-3.499-8.596-3.499z\"/><g fill=\"none\" stroke=\"#000\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path stroke-width=\"2\" d=\"M52.55 23.75c0 3.985-1.785 5.908-3.754 10.5c-.503 1.172-4.211 13.38-4.211 13.38h-17.17s-2.981-11.67-3.546-12.62c-2.37-3.998-4.419-6.91-4.419-11.26C19.45 14.609 26.86 7.2 36 7.2s16.55 7.41 16.55 16.55M36 47.22V35.28m5.97 0H30.03\"/><path stroke-width=\"1.696\" d=\"M44.16 58.79c0 3.24-3.651 5.867-8.155 5.867S27.85 62.03 27.85 58.79z\"/><path stroke-width=\"1.965\" d=\"m27.99 54.98l16.02-3.47\"/><path stroke-width=\"2\" d=\"m38.2 56.07l5.78-1.18M28.02 51.6l5.78-1.18\"/></g></svg>",
     kropla: lu('<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7"/>', '#9fd8f5')
+  };
+  const LUF = {
+    top: lu('<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M10 14.66V17a1 1 0 0 1-1 1a2 2 0 0 0-2 2v2m7-7.34V17a1 1 0 0 0 1 1a2 2 0 0 1 2 2v2m.916-12H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"/></g>'),
+    daily: lu('<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Zm-6.8-2.8l2-2m-5-1l2-2m-5-1l2-2m7 11l2-2"/>'),
+    duos: lu('<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m11 17l2 2a1 1 0 1 0 3-3"/><path d="m14 14l2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3l1 11h-2M3 3L2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></g>'),
+    cooking: lu('<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2 12h20m-2 0v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8m0-4l16-4M8.86 6.78l-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/>'),
+    diab: lu('<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7"/>'),
+    gi: lu('<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16 7h6v6"/><path d="m22 7l-8.5 8.5l-5-5L2 17"/></g>'),
+    store: lu('<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="m10 20l-1.25-2.5L6 18m4-14L8.75 6.5L6 6m8 14l1.25-2.5L18 18M14 4l1.25 2.5L18 6"/><path d="m17 21l-3-6h-4m7-12l-3 6l1.5 3M2 12h6.5L10 9m10 1l-1.5 2l1.5 2"/><path d="M22 12h-6.5L14 15M4 10l1.5 2L4 14m3 7l3-6l-1.5-3M7 3l3 6h4"/></g>'),
+    etykiety: lu('<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></g>'),
+    maka: lu('<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M2 22L16 8M3.47 12.53L5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94m4-4L9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94m4-4L13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4"/><path d="M11.47 17.47L13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0m4-4L17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0m4-4L21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0"/></g>')
   };
   const IC = {
     home: svg('<path d="M7 23L24 8l17 15"/><path d="M11 21v19h26V21"/><path d="M20 40V28h8v12"/>'),
@@ -66,7 +77,9 @@
       ['#/apteczka', 'apteczka', 'Moja apteczka', 'Co mam w domu i co z tego zrobię'],
       ['#/porady', 'porady', 'Porady', 'Parzenie, ciekawostki, słowniczek'],
       ['#/przypomnienia', 'przypomnienia', 'Przypomnienia', 'Napar, ćwiczenia, spacer w telefonie'],
-      ['#/uwaga', 'uwaga', 'Uwaga!', 'Czego z czym nie łączyć']
+      ['#/uwaga', 'uwaga', 'Uwaga!', 'Czego z czym nie łączyć'],
+      ['#/labels', 'etykiety', 'Czytam etykiety', 'Znaczki, kody, dodatki'],
+      ['#/flour', 'maka', 'Zamiast mąki', 'Dla osób bez glutenu']
     ];
     const mine = [
     ];
@@ -77,7 +90,7 @@
       ${alertBanner()}
       <a class="today" href="#/kalendarz"><b><i class="mini">${IC.kalendarz}</i> ${mo.m}</b><span>${esc(mo.robimy.split('. ')[0])}.</span></a>
       <div class="today alt"><b><i class="mini ${/wod/i.test(dayTip[0]) ? "" : "om"}">${/wod/i.test(dayTip[0]) ? LU.kropla : LU.pomysl}</i> ${esc(dayTip[0])}</b><span>${esc(dayTip[1])}</span></div>
-      <div class="grid g3">${parts.map(p => `<a class="tile" href="${p[0]}"><span class="ti">${IC[p[1]]}</span><b>${p[2]}</b><small>${p[3]}</small></a>`).join('')}</div>
+      <div class="grid g3">${parts.map(p => `<a class="tile" href="${p[0]}"><span class="ti">${IC[p[1]] || LUF[p[1]]}</span><b>${p[2]}</b><small>${p[3]}</small></a>`).join('')}</div>
       ${installCard()}${noteBox()}`;
   }
 
@@ -224,7 +237,11 @@
   /* PORADY */
   function vTips() {
     const all = [...Z.tips, ...Z.tips2];
-    return `<h2>💡 Porady</h2>${cards(all)}
+    return `<h2>💡 Porady</h2>
+      <h2>Wiedza o jedzeniu</h2><p class="muted">Dla wszystkich. Przy niektórych tematach jest uwaga dla osób bez glutenu.</p>
+      <div class="grid g3">${[['top', 'Gdzie najwięcej?', 'W czym jest witamina'], ['daily', 'Ile dziennie?', 'Normy dla dorosłych'], ['duos', 'Duety', 'Co z czym jeść'], ['cooking', 'Gotowanie', 'Jak nie tracić witamin'], ['diab', 'Cukrzyca', 'Informacje dla cukrzyków'], ['gi', 'Indeks glikemiczny', 'Co podnosi cukier'], ['store', 'Przechowywanie', 'Ile co wytrzyma']].map(t => `<a class="tile" href="#/${t[0]}"><span class="ti">${LUF[t[0]]}</span><b>${t[1]}</b><small>${t[2]}</small></a>`).join('')}</div>
+      <div id="ald-sym"></div>
+      <h2>Zioła i parzenie</h2>${cards(all)}
       <h2>✨ Ciekawostki</h2>${cards(Z.trivia)}
       <h2>📖 Słowniczek</h2>${Z.glossary.map(g => `<div class="card flat"><b>${esc(g[0])}</b><p>${esc(g[1])}</p></div>`).join('')}
       <p class="muted">Niezłe Ziółko v${Z.ver}</p>${installCard()}${noteBox()}`;
@@ -401,7 +418,9 @@
       <h3>❓ Pytania</h3>${cards(Z.cupFaq)}${noteBox()}`;
   }
 
-  const routes = { '': [vStart, null, 'home'], ziola: [vHerbs, bindHerbs, 'ziola'], mieszanki: [vMixes, bindMixes, 'mieszanki'], uwaga: [vWarn, bindWarn, 'uwaga'], menopauza: [vMeno, null, 'menopauza'], ruch: [vMove, bindMove, 'ruch'], porady: [vTips, null, 'home'], ulubione: [vFav, null, 'home'], apteczka: [vPantry, bindPantry, 'home'], przypomnienia: [vRem, bindRem, 'home'], kalendarz: [vCal, null, 'home'], sanepid: [vGis, null, 'home'], akupresura: [vAcu, null, 'home'], banki: [vCup, null, 'home'], 'banki-nie': [vCup, null, 'home'] };
+  const routes = { '': [vStart, null, 'home'], ziola: [vHerbs, bindHerbs, 'ziola'], mieszanki: [vMixes, bindMixes, 'mieszanki'], uwaga: [vWarn, bindWarn, 'uwaga'], menopauza: [vMeno, null, 'menopauza'], ruch: [vMove, bindMove, 'ruch'], porady: [vTips, () => ZALD.symptomBox(document.getElementById('ald-sym')), 'home'], ulubione: [vFav, null, 'home'], apteczka: [vPantry, bindPantry, 'home'], przypomnienia: [vRem, bindRem, 'home'], kalendarz: [vCal, null, 'home'], sanepid: [vGis, null, 'home'], akupresura: [vAcu, null, 'home'], banki: [vCup, null, 'home'], 'banki-nie': [vCup, null, 'home'] };
+  const backTips = '<a class="btn ghost block lnk" href="#/porady">‹ Porady</a>';
+  Object.keys(ZALD.routes).forEach(k => { routes[k] = [() => '<div id="ald"></div>' + (['labels', 'signs', 'plu', 'eggs', 'health', 'flour'].includes(k) ? '' : backTips), () => ZALD.routes[k](location.hash.replace(/^#\/?/, '').split('/')), 'home']; });
   function render() {
     const parts = location.hash.replace(/^#\/?/, '').split('/');
     const r = routes[parts[0]] || routes[''];

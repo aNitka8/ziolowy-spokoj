@@ -154,3 +154,28 @@ h4{margin:1rem 0 .3rem;color:var(--tur2)}
 .gisg{color:#4a5358;font-size:1.2rem}
 .gisrow{display:block;background:#fff;border:1px solid #cfe3e1;border-radius:12px;padding:.55rem .8rem;margin:.4rem 0;text-decoration:none;color:#2d3f3b;font-size:.88rem}.gisrow small{display:block;color:#6a7a77;font-size:.72rem}.gisrow.new{border-color:#d64545;border-left-width:5px}
 @media (prefers-reduced-motion:reduce){.gisx{animation:none}}
+
+/* v0.10.0: strony przeniesione z Aldony (porady o jedzeniu, etykiety, zamiast mąki) */
+.kcard{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:.8rem 1rem;margin:.6rem 0}
+.kcard h2{margin:.1rem 0 .4rem;font-size:1.1rem;color:var(--tur2)}
+.kcard ul{margin:.3rem 0;padding-left:1.2rem}.kcard li{margin:.25rem 0}
+.kcard .inp,.kcard .btn.block{width:100%;box-sizing:border-box;margin-top:.4rem}
+#ald .inp,.kcard .inp{display:block;width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:.6rem .8rem;font-size:1rem;background:#fff;color:var(--text);margin:.4rem 0}
+#ald h1{font-size:1.4rem;color:var(--tur2);margin:.4rem 0}
+.btn.block{display:block;text-align:center;margin:.5rem 0;box-sizing:border-box}
+.btn.ghost{background:transparent;color:var(--tur2);border:1.5px solid var(--tur)}
+.qlist .btn{text-align:left}
+.canrow{border-bottom:1px solid var(--line)}.canrow summary{font-weight:600;padding:.5rem 0;cursor:pointer}
+.canrow p{margin:0 0 .5rem .4rem;font-size:.92rem;color:var(--muted)}
+.cancat summary{padding:.5rem 0;font-size:1.05rem;cursor:pointer}
+.calc{list-style:none;padding:0!important;margin:.6rem 0}.calc li{padding:.5rem .8rem;margin-bottom:.3rem;border-radius:12px;background:#e9eaeb}.calc b{font-size:1.2rem}
+.chips.langs{flex-wrap:wrap}.chip{border:1.5px solid var(--tur);background:#fff;color:var(--tur2);border-radius:999px;padding:.35rem .8rem;font-size:.9rem;cursor:pointer}.chip.on{background:var(--tur);color:#fff}
+.glnote{background:#fff7dc;border:1.5px solid #f0dc9a;border-radius:12px;padding:.6rem .8rem;font-size:.92rem;margin:.7rem 0}
+.plures{border-radius:12px;padding:.7rem .9rem;margin:.6rem 0;background:#e9eaeb}.plures b{display:block;font-size:1.1rem}.plures span{color:var(--muted)}
+.plures.good{background:#e6f3e4}.plures.warn{background:#fff7dc}.plures.bad{background:#fdeaea}
+.pluinp{font-size:1.4rem!important;letter-spacing:.1em;text-align:center}
+.ranks{list-style:none;padding:0;margin:.6rem 0}.ranks li{position:relative;padding:.5rem .7rem .7rem;margin-bottom:.35rem;border-radius:12px;background:#fff;border:1.5px solid var(--line)}.ranks li span{float:right;color:var(--muted);font-size:.9rem}.ranks li i{display:block;height:6px;border-radius:3px;background:var(--gold);margin-top:.3rem}.ranks small{display:block;color:var(--muted);margin-top:.2rem}
+.needs{width:100%;border-collapse:collapse}.needs td{padding:.4rem .3rem;border-bottom:1px solid var(--line)}.needs td:last-child{text-align:right;font-weight:600}
+.gi ul{list-style:none;padding:0}.gi li{display:flex;justify-content:space-between;padding:.3rem 0;border-bottom:1px solid var(--line)}
+.gi.low{border-left:6px solid #5c9e31}.gi.mid{border-left:6px solid #f2b705}.gi.high{border-left:6px solid #d64545}
+.src{font-size:.85rem}.fact{font-size:1.05rem}.small{font-size:.85rem}
