@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.9.10 – 2026-12-28
+- Tło pod kafelkami: ciepły kremowo-szary (wariant 4).
+
 ## 0.9.9 – 2026-12-28
 - Nagłówek "Niezłe Ziółko" też szary (grafit).
 
