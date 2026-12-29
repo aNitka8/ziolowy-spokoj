@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.14.1 – 2026-12-29
+- Ikony żywsze: mocniejszy kolor wypełnienia (wariant 1).
+
 ## 0.14.0 – 2026-12-29
 - Kafelki wersja Z: miękki kolor od góry, ikona w białej bance, cień. Kolor każdego działu taki jak ikony.
 

@@ -1,7 +1,7 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.14.0';
+  Z.ver = '0.14.1';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);
@@ -48,7 +48,7 @@
   };
 
   /* ikony Phosphor duotone (MIT) – kolorowe, każdy dział ma swój kolor */
-  const phi = (n, c) => `<svg class="ph" viewBox="0 0 256 256"${c ? ` style="color:#${c}"` : ''} aria-hidden="true">${(window.ZSPH || {})[n] || ''}</svg>`;
+  const phi = (n, c) => `<svg class="ph" viewBox="0 0 256 256"${c ? ` style="color:#${c}"` : ''} aria-hidden="true">${((window.ZSPH || {})[n] || '').replace(/ opacity="\.2"/g, ' opacity=".55"')}</svg>`;
   const PHC = {
     ziola: ['plant', '5f9e3a'], mieszanki: ['coffee', 'd98a2b'], kalendarz: ['calendar-heart', '3f86c4'],
     akupresura: ['hand-pointing', '8a63c9'], menopauza: ['flower-lotus', 'd9608a'], ruch: ['barbell', 'e0623c'],
