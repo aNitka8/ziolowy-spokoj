@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.18.0 – 2026-12-29
+- Akupresura: delikatna ilustracja dłoni z punktem (od Anity) jako ikona.
+
 ## 0.17.3 – 2026-12-29
 - Moja apteczka: moździerz z tłuczkiem i ziołami (zamiast symbolu medycznego).
 
