@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.18.1 – 2026-12-29
+- Akupresura: ikona bez obcinania palców (cały obrazek, przezroczyste tło).
+
 ## 0.18.0 – 2026-12-29
 - Akupresura: delikatna ilustracja dłoni z punktem (od Anity) jako ikona.
 
