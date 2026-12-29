@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.17.3 – 2026-12-29
+- Moja apteczka: moździerz z tłuczkiem i ziołami (zamiast symbolu medycznego).
+
 ## 0.17.2 – 2026-12-29
 - Menopauza (lotos) i Ruch po 50 (biegnąca kobieta): własne narysowane ikony.
 
