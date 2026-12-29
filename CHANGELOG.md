@@ -1,4 +1,8 @@
 # Historia zmian
+## 0.13.0 – 2026-12-29
+- Nowe ikony (wariant C): kolorowe, duże, bez kółek; każdy dział ma swój kolor. Kafelki mniejsze.
+- Dolny pasek też z nowymi ikonami (Phosphor).
+
 ## 0.12.14 – 2026-12-28
 - „Stworzone dla Beatki” większe, pod białym napisem, po prawej (wariant C).
 

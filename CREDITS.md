@@ -91,3 +91,4 @@ Ikony: Lucide (lucide.dev), licencja ISC – kalendarz z sercem, prezent, żaró
 Kwiatek i żarówka: OpenMoji (openmoji.org), licencja CC BY-SA 4.0.
 
 - Czcionka Lora (kursywa), SIL Open Font License 1.1: https://fonts.google.com/specimen/Lora
+- Ikony Phosphor (duotone), licencja MIT: https://phosphoricons.com (dane przez Iconify).

@@ -225,3 +225,13 @@ h4{margin:1rem 0 .3rem;color:var(--tur2)}
 .hero{padding-left:1.3rem;padding-right:1.3rem}
 .hero p{flex-wrap:wrap;white-space:normal;font-size:.95rem;row-gap:0;justify-content:flex-start;gap:0}
 .hero p .beat{font-size:1.5rem;flex-basis:100%;text-align:right;margin:-.1rem 0 0}
+
+/* 0.13.0: ikony Phosphor duotone, kolorowe, bez kółka; mniejsze kafelki */
+svg.ph{fill:currentColor;stroke:none}
+.tabs a svg.ph{stroke:none;fill:currentColor}
+.tile .ti,.grid.g3 .tile .ti{background:none;border-radius:0;width:40px;height:40px;margin-bottom:0}
+.tile .ti svg,.grid.g3 .tile .ti svg{width:38px;height:38px}
+.grid.g3 .tile{padding:.4rem .25rem .45rem;gap:.05rem}
+.grid.g3 .tile.wide{padding:.5rem 4rem}
+.grid.g3 .tile.wide .ti{width:44px;height:44px;left:.8rem}.grid.g3 .tile.wide .ti svg{width:42px;height:42px}
+.mini svg.ph{width:100%;height:100%}

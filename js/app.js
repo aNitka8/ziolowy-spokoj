@@ -1,7 +1,7 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.12.14';
+  Z.ver = '0.13.0';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);
@@ -46,6 +46,23 @@
     banki: svg('<path d="M9 30c0-11 6-19 15-19s15 8 15 19z"/><path d="M6 30h36M9 36h30"/>', '<circle cx="24" cy="21" r="3.6" fill="#f2b705" stroke="none"/>'),
     porady: svg('<path d="M24 5a13 13 0 0 0-7 24v5h14v-5a13 13 0 0 0-7-24z"/><path d="M19 39h10M21 44h6"/>', '<path d="M24 14v8M20 18h8" stroke="#f2b705"/>')
   };
+
+  /* ikony Phosphor duotone (MIT) – kolorowe, każdy dział ma swój kolor */
+  const phi = (n, c) => `<svg class="ph" viewBox="0 0 256 256"${c ? ` style="color:#${c}"` : ''} aria-hidden="true">${(window.ZSPH || {})[n] || ''}</svg>`;
+  const PHC = {
+    ziola: ['plant', '5f9e3a'], mieszanki: ['coffee', 'd98a2b'], kalendarz: ['calendar-heart', '3f86c4'],
+    akupresura: ['hand-pointing', '8a63c9'], menopauza: ['flower-lotus', 'd9608a'], ruch: ['barbell', 'e0623c'],
+    banki: ['drop', '2a9d9a'], ulubione: ['heart', 'd64550'], apteczka: ['first-aid-kit', '3fa56b'],
+    porady: ['lightbulb', 'e0a81c'], przypomnienia: ['bell', '5b6fd1'], uwaga: ['warning', 'e0832b'],
+    etykiety: ['tag', '7a8f3a'], maka: ['grains-slash', 'b9852f'], pomoc: ['magnifying-glass', '3d7fa8'],
+    sposoby: ['hand-heart', '5f7d2e'], parzenie: ['coffee', 'd98a2b'], ciekawostki: ['sparkle', 'e0a81c'],
+    duos: ['handshake', '5f9e3a'], top: ['trophy', 'd9a21b'], daily: ['ruler', '3f86c4'], cooking: ['cooking-pot', 'e0623c'],
+    diab: ['drop', '2a9d9a'], gi: ['trend-up', 'd64550'], store: ['snowflake', '3d7fa8']
+  };
+  Object.keys(PHC).forEach(k => { const v = phi(PHC[k][0], PHC[k][1]); if (IC[k]) IC[k] = v; else LUF[k] = v; });
+  IC.kalendarz = phi('calendar-heart', '3f86c4');
+  /* ikony dolnego paska: kolor jak tekst (currentColor) */
+  const IT = { home: phi('house'), ziola: phi('plant'), mieszanki: phi('coffee'), uwaga: phi('warning'), menopauza: phi('flower-lotus'), ruch: phi('person-simple-walk') };
 
   /* zapis w telefonie (localStorage) */
   const ls = {
@@ -475,7 +492,7 @@
       const el = document.getElementById('d-' + parts[1]); if (el) { el.open = true; el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -70); }
     } else window.scrollTo(0, 0);
   }
-  document.querySelectorAll('#tabs a').forEach(a => { const k = a.dataset.t === 'home' ? 'home' : a.dataset.t; a.querySelector('span').innerHTML = IC[k]; });
+  document.querySelectorAll('#tabs a').forEach(a => { const k = a.dataset.t === 'home' ? 'home' : a.dataset.t; a.querySelector('span').innerHTML = IT[k] || IC[k]; });
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-fav]'); if (!b) return;
     const k = b.dataset.fav, f = new Set(ls.get('fav', []));
