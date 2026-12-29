@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.17.0 – 2026-12-29
+- Bańki: własna narysowana ikona szklanej bańki (zamiast kropli).
+
 ## 0.16.1 – 2026-12-29
 - Dolny pasek: kolorowe ikony jak na kafelkach (zamiast szarych).
 
