@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.16.0 – 2026-12-29
+- Nowe ikony wg wyboru Anity: Moja apteczka (symbol medyczny), Menopauza (kolorowy motyl), Czytam etykiety (podkładka z notatkami), Porady (książki), Uwaga! (łagodne „i”), Ruch po 50 (osoba z ciężarem).
+
 ## 0.15.2 – 2026-12-29
 - „Na co mi to pomoże?”: ikona lupy z zestawu T (EmojiOne).
 
