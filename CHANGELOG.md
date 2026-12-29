@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.14.0 – 2026-12-29
+- Kafelki wersja Z: miękki kolor od góry, ikona w białej bance, cień. Kolor każdego działu taki jak ikony.
+
 ## 0.13.0 – 2026-12-29
 - Nowe ikony (wariant C): kolorowe, duże, bez kółek; każdy dział ma swój kolor. Kafelki mniejsze.
 - Dolny pasek też z nowymi ikonami (Phosphor).

@@ -1,7 +1,7 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.13.0';
+  Z.ver = '0.14.0';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);
@@ -112,7 +112,7 @@
       ${alertBanner()}
       <a class="today" href="#/kalendarz"><b><i class="mini">${IC.kalendarz}</i> ${mo.m}</b><span>${esc(mo.robimy.split('. ')[0])}.</span></a>
       <div class="today alt"><b><i class="mini ${/wod/i.test(dayTip[0]) ? "" : "om"}">${/wod/i.test(dayTip[0]) ? LU.kropla : LU.pomysl}</i> ${esc(dayTip[0])}</b><span>${esc(dayTip[1])}</span></div>
-      <div class="grid g3">${parts.map(p => `<a class="tile" href="${p[0]}"><span class="ti">${IC[p[1]] || LUF[p[1]]}</span><b>${p[2]}</b><small>${p[3]}</small></a>`).join('')}<a class="tile wide" href="#/sposoby"><span class="ti">${LUF.sposoby}</span><span class="wt"><b>Domowe sposoby</b><small>Zioła, sól, ciepło i kuchnia: sprawdzone sposoby na dolegliwości, krok po kroku</small></span></a></div>
+      <div class="grid g3">${parts.map(p => `<a class="tile" style="--c:#${(PHC[p[1]]||[0,'5f9e3a'])[1]}" href="${p[0]}"><span class="ti">${IC[p[1]] || LUF[p[1]]}</span><b>${p[2]}</b><small>${p[3]}</small></a>`).join('')}<a class="tile wide" style="--c:#5f7d2e" href="#/sposoby"><span class="ti">${LUF.sposoby}</span><span class="wt"><b>Domowe sposoby</b><small>Zioła, sól, ciepło i kuchnia: sprawdzone sposoby na dolegliwości, krok po kroku</small></span></a></div>
       ${installCard()}${noteBox()}`;
   }
 
@@ -261,7 +261,7 @@
     const all = [...Z.tips, ...Z.tips2];
     return `<h2>💡 Porady</h2>
       <h2>Wybierz temat</h2><p class="muted">Dla wszystkich. Przy niektórych tematach o jedzeniu jest uwaga dla osób bez glutenu.</p>
-      <div class="grid g3">${[['parzenie', 'Zioła i parzenie', 'Jak parzyć i stosować'], ['ciekawostki', 'Ciekawostki zielarskie', 'Ciekawostki i słowniczek'], ['duos', 'Duety', 'Co z czym jeść'], ['top', 'Gdzie najwięcej?', 'W czym jest witamina'], ['daily', 'Ile dziennie?', 'Normy dla dorosłych'], ['cooking', 'Gotowanie', 'Jak nie tracić witamin'], ['diab', 'Cukrzyca', 'Informacje dla cukrzyków'], ['gi', 'Indeks glikemiczny', 'Co podnosi cukier'], ['store', 'Przechowywanie', 'Ile co wytrzyma']].map(t => `<a class="tile" href="#/${t[0]}"><span class="ti">${LUF[t[0]]}</span><b>${t[1]}</b><small>${t[2]}</small></a>`).join('')}</div>
+      <div class="grid g3">${[['parzenie', 'Zioła i parzenie', 'Jak parzyć i stosować'], ['ciekawostki', 'Ciekawostki zielarskie', 'Ciekawostki i słowniczek'], ['duos', 'Duety', 'Co z czym jeść'], ['top', 'Gdzie najwięcej?', 'W czym jest witamina'], ['daily', 'Ile dziennie?', 'Normy dla dorosłych'], ['cooking', 'Gotowanie', 'Jak nie tracić witamin'], ['diab', 'Cukrzyca', 'Informacje dla cukrzyków'], ['gi', 'Indeks glikemiczny', 'Co podnosi cukier'], ['store', 'Przechowywanie', 'Ile co wytrzyma']].map(t => `<a class="tile" style="--c:#${PHC[t[0]][1]}" href="#/${t[0]}"><span class="ti">${LUF[t[0]]}</span><b>${t[1]}</b><small>${t[2]}</small></a>`).join('')}</div>
       <div id="ald-sym"></div>
       <p class="muted">Niezłe Ziółko v${Z.ver}</p>${installCard()}${noteBox()}`;
   }

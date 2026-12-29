@@ -235,3 +235,15 @@ svg.ph{fill:currentColor;stroke:none}
 .grid.g3 .tile.wide{padding:.5rem 4rem}
 .grid.g3 .tile.wide .ti{width:44px;height:44px;left:.8rem}.grid.g3 .tile.wide .ti svg{width:42px;height:42px}
 .mini svg.ph{width:100%;height:100%}
+
+/* 0.14.0: kafelki wersja Z – miękki kolor od góry + biała bańka na ikonie */
+.grid.g3 .tile{background:linear-gradient(180deg,color-mix(in srgb,var(--c,#5f9e3a) 16%,#fff) 0%,#fff 62%);border:0;border-radius:16px;box-shadow:0 3px 10px rgba(0,0,0,.08);padding:.55rem .25rem .55rem;gap:.1rem}
+.grid.g3 .tile .ti{width:50px;height:50px;border-radius:50%;background:#fff;box-shadow:0 2px 8px color-mix(in srgb,var(--c,#5f9e3a) 35%,transparent);margin-bottom:.1rem}
+.grid.g3 .tile .ti svg{width:32px;height:32px}
+.grid.g3 .tile b{color:#30363a}
+.grid.g3 .tile.wide{padding:.55rem 4.3rem}
+.grid.g3 .tile.wide .ti{width:52px;height:52px;left:.8rem}.grid.g3 .tile.wide .ti svg{width:34px;height:34px}
+.grid.g3 .tile.wide .wt b{color:#5f7d2e}
+.grid.g3 .tile:active{filter:brightness(.97)}
+.grid.g3 .tile.wide{padding:.8rem 4.3rem;min-height:72px}
+.grid.g3 .tile.wide .ti{top:50%;transform:translateY(-50%)}
