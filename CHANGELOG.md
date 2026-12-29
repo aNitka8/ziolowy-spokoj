@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.19.0 – 2026-12-29
+- Ikona apki: kółko z cienką białą ramką, tło wypełnia całe pole (bez dodatkowego tła wokół); manifest purpose any maskable.
+
 ## 0.18.2 – 2026-12-29
 - Akupresura: naciskany punkt na czerwono (widoczny), bez fragmentu lotosu.
 
