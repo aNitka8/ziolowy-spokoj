@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.18.2 – 2026-12-29
+- Akupresura: naciskany punkt na czerwono (widoczny), bez fragmentu lotosu.
+
 ## 0.18.1 – 2026-12-29
 - Akupresura: ikona bez obcinania palców (cały obrazek, przezroczyste tło).
 
