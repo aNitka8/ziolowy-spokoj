@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.15.2 – 2026-12-29
+- „Na co mi to pomoże?”: ikona lupy z zestawu T (EmojiOne).
+
 ## 0.15.1 – 2026-12-29
 - Ulubione i Zamiast mąki z zestawu P (OpenMoji); Moja apteczka i Przypomnienia z zestawu R (Noto).
 
