@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.15.1 – 2026-12-29
+- Ulubione i Zamiast mąki z zestawu P (OpenMoji); Moja apteczka i Przypomnienia z zestawu R (Noto).
+
 ## 0.15.0 – 2026-12-29
 - Mieszane ikony wg wyboru Anity: Zioła, Menopauza, Ruch, Na co mi to pomoże? z zestawu R (Noto); Mieszanki, Kalendarz, Bańki, Porady, Uwaga z zestawu P (OpenMoji); reszta bez zmian.
 
