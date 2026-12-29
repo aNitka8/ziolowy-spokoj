@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.17.2 – 2026-12-29
+- Menopauza (lotos) i Ruch po 50 (biegnąca kobieta): własne narysowane ikony.
+
 ## 0.17.1 – 2026-12-29
 - Uwaga! i Zamiast mąki: własne narysowane ikony (złoty dymek, miska z mąką i kłosem).
 
