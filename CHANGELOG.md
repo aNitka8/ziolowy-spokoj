@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.19.1 – 2026-12-29
+- Ikona apki: plik w kształcie kółka (przezroczyste rogi) + osobna wersja maskable dla telefonów.
+
 ## 0.19.0 – 2026-12-29
 - Ikona apki: kółko z cienką białą ramką, tło wypełnia całe pole (bez dodatkowego tła wokół); manifest purpose any maskable.
 
