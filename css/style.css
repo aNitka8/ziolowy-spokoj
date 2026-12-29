@@ -250,3 +250,4 @@ svg.ph{fill:currentColor;stroke:none}
 svg.il{fill:none;stroke:none}
 .grid.g3 .tile .ti svg.il{width:38px;height:38px}
 .mini svg.il{width:100%;height:100%}
+.tabs a svg.il,.tabs a svg.ph{stroke:none}.tabs a svg.il{fill:none}.tabs a span svg{width:28px;height:28px}.tabs a span{height:28px}

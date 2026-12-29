@@ -1,7 +1,7 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.16.0';
+  Z.ver = '0.16.1';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);
@@ -493,7 +493,7 @@
       const el = document.getElementById('d-' + parts[1]); if (el) { el.open = true; el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -70); }
     } else window.scrollTo(0, 0);
   }
-  document.querySelectorAll('#tabs a').forEach(a => { const k = a.dataset.t === 'home' ? 'home' : a.dataset.t; a.querySelector('span').innerHTML = IT[k] || IC[k]; });
+  document.querySelectorAll('#tabs a').forEach(a => { const k = a.dataset.t === 'home' ? 'home' : a.dataset.t; a.querySelector('span').innerHTML = (k === 'home' ? phi('house', '5f9e3a') : IC[k]); });
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-fav]'); if (!b) return;
     const k = b.dataset.fav, f = new Set(ls.get('fav', []));

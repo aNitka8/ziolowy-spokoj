@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.16.1 – 2026-12-29
+- Dolny pasek: kolorowe ikony jak na kafelkach (zamiast szarych).
+
 ## 0.16.0 – 2026-12-29
 - Nowe ikony wg wyboru Anity: Moja apteczka (symbol medyczny), Menopauza (kolorowy motyl), Czytam etykiety (podkładka z notatkami), Porady (książki), Uwaga! (łagodne „i”), Ruch po 50 (osoba z ciężarem).
 
