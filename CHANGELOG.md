@@ -1,4 +1,7 @@
 # Historia zmian
+## 0.15.0 – 2026-12-29
+- Mieszane ikony wg wyboru Anity: Zioła, Menopauza, Ruch, Na co mi to pomoże? z zestawu R (Noto); Mieszanki, Kalendarz, Bańki, Porady, Uwaga z zestawu P (OpenMoji); reszta bez zmian.
+
 ## 0.14.1 – 2026-12-29
 - Ikony żywsze: mocniejszy kolor wypełnienia (wariant 1).
 

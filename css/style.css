@@ -247,3 +247,6 @@ svg.ph{fill:currentColor;stroke:none}
 .grid.g3 .tile:active{filter:brightness(.97)}
 .grid.g3 .tile.wide{padding:.8rem 4.3rem;min-height:72px}
 .grid.g3 .tile.wide .ti{top:50%;transform:translateY(-50%)}
+svg.il{fill:none;stroke:none}
+.grid.g3 .tile .ti svg.il{width:38px;height:38px}
+.mini svg.il{width:100%;height:100%}

@@ -1,7 +1,7 @@
 /* Ziołowy Spokój – widoki. Wersja w ZS.ver */
 (function () {
   const Z = window.ZS;
-  Z.ver = '0.14.1';
+  Z.ver = '0.15.0';
   const $app = document.getElementById('app');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const herb = id => Z.herbs.find(h => h.id === id);
@@ -60,7 +60,8 @@
     diab: ['drop', '2a9d9a'], gi: ['trend-up', 'd64550'], store: ['snowflake', '3d7fa8']
   };
   Object.keys(PHC).forEach(k => { const v = phi(PHC[k][0], PHC[k][1]); if (IC[k]) IC[k] = v; else LUF[k] = v; });
-  IC.kalendarz = phi('calendar-heart', '3f86c4');
+  /* ilustrowane (kolorowe) ikony wybrane przez Anitę dla części działów */
+  Object.keys(window.ZSIL || {}).forEach(k => { const v = window.ZSIL[k]; const svgi = '<svg class="il" viewBox="0 0 ' + v[0] + ' ' + v[1] + '" aria-hidden="true">' + v[2] + '</svg>'; if (IC[k]) IC[k] = svgi; else LUF[k] = svgi; });
   /* ikony dolnego paska: kolor jak tekst (currentColor) */
   const IT = { home: phi('house'), ziola: phi('plant'), mieszanki: phi('coffee'), uwaga: phi('warning'), menopauza: phi('flower-lotus'), ruch: phi('person-simple-walk') };
 

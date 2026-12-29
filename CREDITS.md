@@ -92,3 +92,4 @@ Kwiatek i żarówka: OpenMoji (openmoji.org), licencja CC BY-SA 4.0.
 
 - Czcionka Lora (kursywa), SIL Open Font License 1.1: https://fonts.google.com/specimen/Lora
 - Ikony Phosphor (duotone), licencja MIT: https://phosphoricons.com (dane przez Iconify).
+- Ikony Noto Emoji (Google), licencja Apache 2.0: https://github.com/googlefonts/noto-emoji; OpenMoji (CC BY-SA 4.0): https://openmoji.org
